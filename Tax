@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thai Tax Law 2569 | คู่มือเรียนและเครื่องมือคำนวณภาษีอากรไทย</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun & Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f2557',
+                            950: '#091638',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-100 selection:text-navy-900">
+
+    <!-- Top Navigation Bar (Navy - Gold - White Theme) -->
+    <header class="bg-navy-900 text-white shadow-lg border-b-2 border-gold-500 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between py-3 gap-3">
+                <!-- Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex items-center justify-center shadow-md shrink-0">
+                        <i data-lucide="scale" class="w-6 h-6 stroke-[2.2]"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight text-white">Thai Tax Law 2569</h1>
+                            <span class="px-2 py-0.5 text-[10px] font-heading font-bold rounded bg-gold-500/20 text-gold-400 border border-gold-400/40">ประมวลรัษฎากร</span>
+                        </div>
+                        <p class="text-xs text-slate-300">คู่มือเรียนและเครื่องมือคำนวณภาษีเงินได้บุคคลธรรมดา & ภาษีหัก ณ ที่จ่าย</p>
+                    </div>
+                </div>
+
+                <!-- 4 Primary Navigation Tabs -->
+                <nav class="flex bg-navy-950/80 p-1 rounded-xl border border-slate-700/70 overflow-x-auto gap-1">
+                    <button onclick="switchTab('study')" id="tab-study" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all whitespace-nowrap bg-gold-500 text-navy-950 font-bold shadow-sm">
+                        <span>📘 คลังความรู้ (บุคคลธรรมดา & หัก ณ ที่จ่าย)</span>
+                    </button>
+                    <button onclick="switchTab('pit')" id="tab-pit" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all whitespace-nowrap text-slate-200 hover:text-white hover:bg-white/10">
+                        <span>🧮 คำนวณภาษีบุคคลธรรมดา 2569</span>
+                    </button>
+                    <button onclick="switchTab('wht')" id="tab-wht" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all whitespace-nowrap text-slate-200 hover:text-white hover:bg-white/10">
+                        <span>🧾 ตัวช่วยเช็กหัก ณ ที่จ่าย (WHT Wizard)</span>
+                    </button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all whitespace-nowrap text-slate-200 hover:text-white hover:bg-white/10">
+                        <span>🎯 แบบทดสอบ 12 ข้อ</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: คลังความรู้ (บุคคลธรรมดา & หัก ณ ที่จ่าย)            -->
+        <!-- ========================================================= -->
+        <section id="view-study" class="space-y-5">
+            <!-- Filter & Search Control Box -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <!-- Real-time Search -->
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="study-search" oninput="renderHandbook()" placeholder="ค้นหาคำสำคัญ หรือเลขมาตรา เช่น มาตรา 41, 180 วัน, 40(2), ลดหย่อน, ท.ป.4/2528, ภ.ง.ด.94, ภ.พ.36, e-Service..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-transparent text-sm sm:text-base bg-slate-50 focus:bg-white transition-all">
+                    </div>
+
+                    <!-- Expand/Collapse All Chapters Button -->
+                    <button onclick="toggleAllChapters()" id="btn-expand-all" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-navy-900/20 bg-navy-900 text-white hover:bg-navy-800 font-heading text-xs sm:text-sm font-medium transition-all shrink-0 shadow-sm">
+                        <i data-lucide="chevrons-up" id="icon-expand-all" class="w-4 h-4 text-gold-400"></i>
+                        <span id="label-expand-all">ย่อเนื้อหาทุกบท</span>
+                    </button>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <span class="text-xs font-semibold text-slate-500 mr-1">หมวดหมู่:</span>
+                    <button onclick="setStudyCategory('all')" data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-heading font-semibold bg-navy-900 text-gold-400 border border-navy-900 transition-all">
+                        ทั้งหมด (11 บทเรียน)
+                    </button>
+                    <button onclick="setStudyCategory('pit')" data-cat="pit" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-heading font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        ส่วนที่ 1: ภาษีเงินได้บุคคลธรรมดา (บทที่ 1–7)
+                    </button>
+                    <button onclick="setStudyCategory('wht')" data-cat="wht" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-heading font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        ส่วนที่ 2: ภาษีหัก ณ ที่จ่าย & e-Service (บทที่ 1–4)
+                    </button>
+                    <button onclick="setStudyCategory('tables')" data-cat="tables" class="cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-heading font-medium bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-all">
+                        📊 ตารางสรุปอัตราภาษีทั้งหมด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Count Bar -->
+            <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 px-1">
+                <span id="handbook-count">แสดงเนื้อหาทั้งหมด 11 บทเรียน</span>
+                <span>คลิกที่แถบหัวข้อแต่ละบทเพื่อขยายหรือย่อเนื้อหา</span>
+            </div>
+
+            <!-- Empty State -->
+            <div id="handbook-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+                <div class="w-12 h-12 rounded-full bg-amber-50 text-gold-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-navy-900">ไม่พบหัวข้อหรือมาตราที่ค้นหา</h3>
+                <p class="text-sm text-slate-500">ลองค้นหาด้วยคำสั้นๆ เช่น "มาตรา 40", "ลดหย่อน", "ท.ป.4/2528", "ภ.ง.ด.54" หรือกดแสดงทั้งหมด</p>
+                <button onclick="resetStudyFilters()" class="px-4 py-2 rounded-xl bg-navy-900 text-gold-400 text-sm font-heading font-semibold hover:bg-navy-800">แสดงเนื้อหาทั้งหมด</button>
+            </div>
+
+            <!-- Chapters List -->
+            <div id="handbook-list" class="space-y-4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: คำนวณภาษีบุคคลธรรมดา 2569                            -->
+        <!-- ========================================================= -->
+        <section id="view-pit" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Input Form -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div>
+                            <h2 class="text-lg font-bold text-navy-900">โปรแกรมคำนวณภาษีเงินได้บุคคลธรรมดา 2569</h2>
+                            <p class="text-xs text-slate-500">คำนวณหักค่าใช้จ่ายเหมาตามประมวลรัษฎากร และเปรียบเทียบวิธีที่ 1 vs วิธีที่ 2 (ม.48(2)) อัตโนมัติ</p>
+                        </div>
+                        <button onclick="resetPIT()" class="text-xs text-slate-600 hover:text-rose-600 flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> ล้างค่า
+                        </button>
+                    </div>
+
+                    <!-- Section 1: Incomes 40(1)-(8) -->
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-navy-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-navy-900 text-gold-400 text-xs font-bold flex items-center justify-center">1</span>
+                            เงินได้พึงประเมินตลอดปีภาษี (บาท)
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">40(1) เงินเดือน ค่าจ้าง โบนัส</label>
+                                <input type="number" id="inc-40-1" min="0" step="1000" value="540000" oninput="calculatePIT()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                                <span class="text-[11px] text-slate-400">หักเหมา 50% รวม 40(2) ไม่เกิน 100,000 บ.</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">40(2) ค่านายหน้า รับทำงานให้ เบี้ยประชุม</label>
+                                <input type="number" id="inc-40-2" min="0" step="1000" value="0" oninput="calculatePIT()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                                <span class="text-[11px] text-slate-400">รวมฐานคำนวณวิธีที่ 2 (0.5% ม.48(2))</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">40(3) ค่าลิขสิทธิ์ กู๊ดวิลล์</label>
+                                <input type="number" id="inc-40-3" min="0" step="1000" value="0" oninput="calculatePIT()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                                <span class="text-[11px] text-slate-400">หักเหมา 50% ไม่เกิน 100,000 บ.</span>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">40(5) ค่าเช่าทรัพย์สิน (บ้าน/อาคาร/รถ)</label>
+                                <select id="rate-40-5" onchange="calculatePIT()" class="w-full mb-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50">
+                                    <option value="0.30">บ้าน/โรงเรือน/สิ่งปลูกสร้าง/ยานพาหนะ (หัก 30%)</option>
+                                    <option value="0.20">ที่ดินที่ใช้ในการเกษตร (หัก 20%)</option>
+                                    <option value="0.15">ที่ดินที่มิได้ใช้ในการเกษตร (หัก 15%)</option>
+                                    <option value="0.10">ทรัพย์สินอย่างอื่น (หัก 10%)</option>
+                                </select>
+                                <input type="number" id="inc-40-5" min="0" step="1000" value="0" oninput="calculatePIT()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">40(6) วิชาชีพอิสระ 6 สาขา</label>
+                                <div class="flex gap-1.5">
+                                    <input type="number" id="inc-40-6" min="0" step="1000" value="0" oninput="calculatePIT()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                                    <select id="rate-40-6" onchange="calculatePIT()" class="px-2 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50 shrink-0">
+                                        <option value="0.30">30% ทั่วไป</option>
+                                        <option value="0.60">60% แพทย์</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">40(7) รับเหมาทั้งค่าแรงและค่าของ</label>
+                                <input type="number" id="inc-40-7" min="0" step="1000" value="0" oninput="calculatePIT()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                                <span class="text-[11px] text-slate-400">หักเหมา 60%</span>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">40(8) ธุรกิจ การค้า ขายของออนไลน์ เกษตร ขนส่ง</label>
+                                <div class="flex gap-2">
+                                    <input type="number" id="inc-40-8" min="0" step="1000" value="0" oninput="calculatePIT()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                                    <select id="rate-40-8" onchange="calculatePIT()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-slate-50 shrink-0">
+                                        <option value="0.60">เหมา 60% (ค้าขาย/ขนส่ง/ทั่วไป)</option>
+                                        <option value="0.40">เหมา 40% (ธุรกิจเฉพาะตาม พ.ร.ฎ.)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Deductions (Section 47) -->
+                    <div class="space-y-4 pt-3 border-t border-slate-100">
+                        <h3 class="text-sm font-bold text-navy-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-navy-900 text-gold-400 text-xs font-bold flex items-center justify-center">2</span>
+                            รายการหักลดหย่อนตามมาตรา 47 (หักส่วนตัวให้อัตโนมัติ 60,000 บาท)
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer hover:border-gold-500 transition-all">
+                                <input type="checkbox" id="ded-spouse" onchange="calculatePIT()" class="w-4 h-4 accent-navy-900 rounded">
+                                <span class="text-xs sm:text-sm font-medium text-slate-700">คู่สมรสไม่มีเงินได้ (+60,000 บ.)</span>
+                            </label>
+
+                            <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
+                                <span class="text-xs sm:text-sm font-medium text-slate-700">บุตรคนที่ 1 (30,000 บ.)</span>
+                                <input type="number" id="ded-child1" min="0" max="5" value="0" oninput="calculatePIT()" class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-sm text-center bg-white">
+                            </div>
+
+                            <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
+                                <span class="text-xs sm:text-sm font-medium text-slate-700">บุตรคนที่ 2+ เกิดปี 61+ (60,000 บ.)</span>
+                                <input type="number" id="ded-child2" min="0" max="5" value="0" oninput="calculatePIT()" class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-sm text-center bg-white">
+                            </div>
+
+                            <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-slate-50/70">
+                                <span class="text-xs sm:text-sm font-medium text-slate-700">บิดามารดา (คนละ 30,000 บ.)</span>
+                                <select id="ded-parents" onchange="calculatePIT()" class="px-2 py-1 rounded-lg border border-slate-300 text-sm bg-white">
+                                    <option value="0">0 คน</option>
+                                    <option value="1">1 คน (30,000)</option>
+                                    <option value="2">2 คน (60,000)</option>
+                                    <option value="3">3 คน (90,000)</option>
+                                    <option value="4">4 คน (120,000)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">เงินสมทบประกันสังคม (สูงสุด 9,000 บ.)</label>
+                                <input type="number" id="ded-sso" min="0" max="9000" value="9000" oninput="calculatePIT()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">เบี้ยประกันชีวิต + สุขภาพ (รวมไม่เกิน 100,000 บ.)</label>
+                                <input type="number" id="ded-ins" min="0" max="100000" value="0" oninput="calculatePIT()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">กองทุน PVD / RMF / Thai ESG / ดอกเบี้ยบ้าน</label>
+                                <input type="number" id="ded-fund" min="0" value="0" oninput="calculatePIT()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">ค่าลดหย่อนบริจาค (คำนวณหักให้แล้ว ไม่เกิน 10%)</label>
+                                <input type="number" id="ded-donate" min="0" value="0" oninput="calculatePIT()" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Result & Tax Bracket Table -->
+                <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+                    <!-- Main Tax Output Card -->
+                    <div class="bg-navy-900 text-white rounded-2xl shadow-lg border-t-4 border-gold-500 p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase tracking-wider text-gold-400 font-heading font-bold">ผลการคำนวณภาษีสิ้นปี</span>
+                            <span id="pit-form-badge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-gold-500 text-navy-950">ยื่นแบบ ภ.ง.ด.91</span>
+                        </div>
+
+                        <div>
+                            <div class="text-xs text-slate-300">ภาษีเงินได้บุคคลธรรมดาที่ต้องชำระทั้งสิ้น</div>
+                            <div id="pit-final-tax" class="text-3xl sm:text-4xl font-heading font-bold text-gold-400 mt-1">0.00 บาท</div>
+                            <div id="pit-method-winner" class="text-xs text-slate-300 mt-1">คำนวณตามวิธีที่ 1 (เงินได้สุทธิตามอัตราก้าวหน้า)</div>
+                        </div>
+
+                        <!-- Breakdown -->
+                        <div class="bg-navy-950/70 rounded-xl p-3.5 space-y-2 text-xs sm:text-sm border border-slate-700/80">
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">รวมเงินได้พึงประเมินทั้งหมด:</span>
+                                <span id="res-total-inc" class="font-semibold">540,000 บาท</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">หัก ค่าใช้จ่ายเหมาตามกฎหมาย:</span>
+                                <span id="res-total-exp" class="text-amber-300">- 100,000 บาท</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">หัก ค่าลดหย่อนรวม (รวมส่วนตัว 60,000):</span>
+                                <span id="res-total-ded" class="text-amber-300">- 69,000 บาท</span>
+                            </div>
+                            <div class="border-t border-slate-700 pt-2 flex justify-between font-bold text-sm">
+                                <span>เงินได้สุทธิ (Net Income):</span>
+                                <span id="res-net-inc" class="text-gold-400">371,000 บาท</span>
+                            </div>
+                        </div>
+
+                        <!-- Method 1 vs Method 2 Comparison -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div id="box-m1" class="p-3 rounded-xl bg-gold-500/15 border border-gold-400/50">
+                                <div class="text-[11px] text-gold-400 font-bold">วิธีที่ 1: ขั้นบันได ม.48(1)</div>
+                                <div id="res-tax-m1" class="text-base font-bold mt-0.5 text-white">14,600 บาท</div>
+                            </div>
+                            <div id="box-m2" class="p-3 rounded-xl bg-white/5 border border-slate-700">
+                                <div class="text-[11px] text-slate-300 font-bold">วิธีที่ 2: 0.5% ม.48(2)</div>
+                                <div id="res-tax-m2" class="text-base font-bold mt-0.5 text-white">ยกเว้น (0 บาท)</div>
+                                <div id="res-m2-note" class="text-[10px] text-slate-400">40(2)-(8) ไม่ถึง 1.2 แสน</div>
+                            </div>
+                        </div>
+
+                        <!-- Installment & Half-year Alerts -->
+                        <div id="pit-alerts" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <!-- Progressive Tax Bracket Table (0% - 35%) -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                        <h4 class="text-xs font-bold text-navy-900 mb-2.5 flex items-center gap-1.5">
+                            <i data-lucide="bar-chart-3" class="w-4 h-4 text-gold-600"></i>
+                            <span>ตารางอัตราภาษีเงินได้บุคคลธรรมดา (ขั้นบันได 0%–35%)</span>
+                        </h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-navy-900 text-white">
+                                        <th class="p-1.5 text-left rounded-tl-lg">เงินได้สุทธิต่อปี (บาท)</th>
+                                        <th class="p-1.5 text-center">อัตราภาษี</th>
+                                        <th class="p-1.5 text-right rounded-tr-lg">ภาษีขั้นนี้สูงสุด</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pit-bracket-body" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: ตัวช่วยเช็กหัก ณ ที่จ่าย (WHT WIZARD)                -->
+        <!-- ========================================================= -->
+        <section id="view-wht" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Wizard Inputs -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h2 class="text-lg font-bold text-navy-900">ตัวช่วยเช็กภาษีหัก ณ ที่จ่าย (WHT Wizard)</h2>
+                        <p class="text-xs text-slate-500">ใช้หลักการ "3 คำถามก่อนจ่ายเงิน" เพื่อตรวจสอบอัตราภาษี ฐานก่อน VAT และแบบแสดงรายการ</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- 1. Payer -->
+                        <div>
+                            <label class="block text-sm font-bold text-navy-900 mb-1.5">1. ผู้จ่ายเงินคือใคร?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <button type="button" onclick="setWhtPayer('corporate')" id="payer-corporate" class="wht-payer-btn p-3 rounded-xl border-2 border-navy-900 bg-navy-900/5 text-left">
+                                    <div class="font-bold text-sm text-navy-900">บริษัท / นิติบุคคล</div>
+                                    <div class="text-[11px] text-slate-500">ประกอบกิจการในไทย</div>
+                                </button>
+                                <button type="button" onclick="setWhtPayer('individual')" id="payer-individual" class="wht-payer-btn p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left">
+                                    <div class="font-bold text-sm text-navy-900">บุคคลธรรมดา</div>
+                                    <div class="text-[11px] text-slate-500">หักเฉพาะบางกรณีตาม กม.</div>
+                                </button>
+                                <button type="button" onclick="setWhtPayer('gov')" id="payer-gov" class="wht-payer-btn p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left">
+                                    <div class="font-bold text-sm text-navy-900">รัฐบาล / องค์การรัฐ</div>
+                                    <div class="text-[11px] text-slate-500">ม.50(4) / ม.69 ทวิ (1%)</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Recipient -->
+                        <div>
+                            <label class="block text-sm font-bold text-navy-900 mb-1.5">2. ผู้รับเงินเป็นใคร?</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                <button type="button" onclick="setWhtRecipient('ind_th')" id="rec-ind_th" class="wht-rec-btn p-2.5 rounded-xl border-2 border-gold-500 bg-amber-50/70 text-left">
+                                    <div class="font-bold text-xs sm:text-sm text-navy-900">บุคคลธรรมดา</div>
+                                    <div class="text-[10px] text-slate-500">อยู่ในประเทศไทย</div>
+                                </button>
+                                <button type="button" onclick="setWhtRecipient('ind_fr')" id="rec-ind_fr" class="wht-rec-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left">
+                                    <div class="font-bold text-xs sm:text-sm text-navy-900">บุคคลธรรมดา</div>
+                                    <div class="text-[10px] text-slate-500">ไม่อยู่ในไทย (ต่างชาติ)</div>
+                                </button>
+                                <button type="button" onclick="setWhtRecipient('corp_th')" id="rec-corp_th" class="wht-rec-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left">
+                                    <div class="font-bold text-xs sm:text-sm text-navy-900">นิติบุคคลในไทย</div>
+                                    <div class="text-[10px] text-slate-500">บริษัท / หจก. ในไทย</div>
+                                </button>
+                                <button type="button" onclick="setWhtRecipient('corp_fr')" id="rec-corp_fr" class="wht-rec-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left">
+                                    <div class="font-bold text-xs sm:text-sm text-navy-900">นิติบุคคลนอกไทย</div>
+                                    <div class="text-[10px] text-slate-500">ไม่มีสาขาในไทย (ม.70)</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3. Expense Type -->
+                        <div>
+                            <label class="block text-sm font-bold text-navy-900 mb-1.5">3. ประเภทค่าใช้จ่าย / เงินได้พึงประเมิน</label>
+                            <select id="wht-type" onchange="calculateWHT()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                                <option value="service">ค่ารับจ้างทำของ / ค่าบริการทั่วไป / ซ่อมแซม (40(7), 40(8))</option>
+                                <option value="rent">ค่าเช่าทรัพย์สิน (อาคาร รถยนต์ เครื่องจักร) (40(5))</option>
+                                <option value="ads">ค่าโฆษณา / ลงสื่อออนไลน์ / ป้ายโฆษณา (40(8))</option>
+                                <option value="transport">ค่าขนส่งสินค้า (ไม่รวมขนส่งสาธารณะ) (40(8))</option>
+                                <option value="profession">ค่าวิชาชีพอิสระ 6 สาขา (บัญชี กฎหมาย วิศวะ แพทย์ ฯลฯ) (40(6))</option>
+                                <option value="commission">ค่านายหน้า / ค่าคอมมิชชั่น / รับทำงานให้ (40(2))</option>
+                                <option value="prize">รางวัลในการประกวด แข่งขัน ชิงโชค (40(8))</option>
+                                <option value="dividend">เงินปันผล / ส่วนแบ่งกำไร (40(4)(ข))</option>
+                                <option value="interest">ดอกเบี้ยเงินกู้ยืม / หุ้นกู้ / ตั๋วเงิน (40(4)(ก))</option>
+                                <option value="royalty">ค่าลิขสิทธิ์ / ค่าซอฟต์แวร์ / กู๊ดวิลล์ (40(3))</option>
+                                <option value="eservice">บริการดิจิทัล / โฆษณา / Cloud จากแพลตฟอร์มต่างประเทศ (e-Service)</option>
+                            </select>
+                        </div>
+
+                        <!-- 4. Amount & VAT -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-sm font-bold text-navy-900 mb-1.5">4. จำนวนเงินตามบิล/สัญญา (บาท)</label>
+                                <input type="number" id="wht-amount" min="0" step="100" value="10000" oninput="calculateWHT()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-bold text-navy-900 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-navy-900 mb-1.5">เลือกฐานภาษีมูลค่าเพิ่ม (VAT 7%)</label>
+                                <select id="wht-vat-mode" onchange="calculateWHT()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                                    <option value="no_vat">ไม่มี VAT (ผู้รับไม่จด VAT)</option>
+                                    <option value="ex_vat">ยอดก่อน VAT (บวก VAT 7% เพิ่ม)</option>
+                                    <option value="inc_vat">ยอดรวม VAT 7% แล้ว (ถอด VAT 7/107 ออก)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- e-Withholding Tax Checkbox -->
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-amber-300 bg-amber-50/60 cursor-pointer hover:bg-amber-50 transition-all">
+                            <input type="checkbox" id="wht-ewht" onchange="calculateWHT()" class="w-4 h-4 accent-navy-900 rounded">
+                            <div>
+                                <div class="text-sm font-bold text-navy-900">ชำระเงินผ่านระบบ e-Withholding Tax (กฎกระทรวง ฉบับที่ 361)</div>
+                                <div class="text-xs text-slate-600">ลดอัตราหัก ณ ที่จ่ายจาก 3% เหลือ 1% (สำหรับรายการในประเทศที่เข้าเงื่อนไข) และธนาคารออกหลักฐานอิเล็กทรอนิกส์ให้</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Right Wizard Result Card -->
+                <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
+                    <div class="bg-navy-900 text-white rounded-2xl shadow-lg border-t-4 border-gold-500 p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs uppercase tracking-wider text-gold-400 font-heading font-bold">ผลการตรวจสอบการหัก ณ ที่จ่าย</span>
+                            <span id="wht-form-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-gold-500 text-navy-950">ยื่นแบบ ภ.ง.ด.3</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <div class="p-3 rounded-xl bg-white/10">
+                                <div class="text-xs text-slate-300">อัตราภาษีหัก ณ ที่จ่าย</div>
+                                <div id="wht-rate-display" class="text-2xl font-heading font-bold text-gold-400 mt-0.5">3%</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-gold-500/20 border border-gold-400/50">
+                                <div class="text-xs text-amber-200">ภาษีที่ต้องหักนำส่ง</div>
+                                <div id="wht-tax-display" class="text-2xl font-heading font-bold text-white mt-0.5">300.00 บ.</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-navy-950/70 rounded-xl p-3.5 space-y-2 text-xs sm:text-sm border border-slate-700/80">
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">ฐานเงินได้ (ก่อนรวม VAT):</span>
+                                <span id="wht-base-display" class="font-semibold">10,000.00 บาท</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">ภาษีมูลค่าเพิ่ม (VAT 7%):</span>
+                                <span id="wht-vat-display" class="text-slate-300">+ 0.00 บาท</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">หัก ภาษีเงินได้ ณ ที่จ่าย:</span>
+                                <span id="wht-deduct-display" class="text-rose-300">- 300.00 บาท</span>
+                            </div>
+                            <div class="border-t border-slate-700 pt-2 flex justify-between font-bold text-sm">
+                                <span>ยอดเงินโอนสุทธิให้ผู้รับเงิน:</span>
+                                <span id="wht-net-pay" class="text-gold-400">9,700.00 บาท</span>
+                            </div>
+                        </div>
+
+                        <!-- Legal Citation & Reminders -->
+                        <div id="wht-legal-box" class="p-3.5 rounded-xl bg-slate-800/90 border-l-4 border-gold-500 text-xs text-slate-200 space-y-2 leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: แบบทดสอบ 12 ข้อ (บุคคลธรรมดา + หัก ณ ที่จ่าย)         -->
+        <!-- ========================================================= -->
+        <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-navy-900 p-5 sm:p-7 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Interactive Tax Assessment</span>
+                        <h2 class="text-xl font-bold text-navy-900">แบบทดสอบ 12 ข้อ (บุคคลธรรมดา + หัก ณ ที่จ่าย)</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-progress-badge" class="px-3 py-1 rounded-full bg-navy-900 text-gold-400 text-xs font-bold">ข้อที่ 1 / 12</span>
+                        <span id="quiz-score-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">คะแนน: 0</span>
+                    </div>
+                </div>
+
+                <!-- Active Question -->
+                <div id="quiz-active-area" class="space-y-5">
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-gradient-to-r from-navy-900 to-gold-500 h-full transition-all duration-300" style="width: 8.33%"></div>
+                    </div>
+
+                    <div id="quiz-category-tag" class="inline-block px-3 py-1 rounded-lg bg-navy-900/5 text-navy-900 border border-navy-900/15 text-xs font-semibold">หมวด: ภาษีเงินได้บุคคลธรรมดา</div>
+
+                    <h3 id="quiz-question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed"></h3>
+
+                    <div id="quiz-options-list" class="space-y-2.5"></div>
+
+                    <!-- Explanation Feedback -->
+                    <div id="quiz-feedback" class="hidden p-4 rounded-xl border text-sm space-y-1.5"></div>
+
+                    <div class="flex justify-end pt-2">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-navy-900 text-gold-400 font-heading text-sm font-bold hover:bg-navy-800 transition-all flex items-center gap-2 shadow-sm">
+                            <span>ข้อถัดไป</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Screen -->
+                <div id="quiz-result-area" class="hidden text-center py-6 space-y-5">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-100 text-gold-600 flex items-center justify-center mx-auto border border-amber-200">
+                        <i data-lucide="award" class="w-9 h-9"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-navy-900">สรุปผลคะแนนการทดสอบ</h3>
+                        <p id="quiz-final-score-text" class="text-xl font-bold text-gold-600 mt-1">คุณทำได้ 10 / 12 คะแนน</p>
+                        <p id="quiz-final-comment" class="text-sm text-slate-600 mt-2 max-w-lg mx-auto"></p>
+                    </div>
+                    <div class="pt-2">
+                        <button onclick="restartQuiz()" class="px-6 py-2.5 rounded-xl bg-navy-900 text-gold-400 font-heading text-sm font-bold hover:bg-navy-800 transition-all inline-flex items-center gap-2 shadow-sm">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>ทำแบบทดสอบ 12 ข้อใหม่อีกครั้ง</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 mt-12 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+            <div class="text-slate-300"><strong class="text-gold-400">Thai Tax Law 2569</strong> • คู่มือเรียนและเครื่องมือคำนวณภาษีอากรไทยตามประมวลรัษฎากร</div>
+            <div>ครอบคลุมภาษีเงินได้บุคคลธรรมดา ภาษีหัก ณ ที่จ่าย e-Withholding Tax และ VAT e-Service</div>
+        </div>
+    </footer>
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT DATA & INTERACTIVE LOGIC                                       -->
+    <!-- ========================================================================= -->
+    <script>
+        // -------------------------------------------------------------------------
+        // 1. COMPLETE HANDBOOK DATA (PART 1: PIT 7 CHAPTERS + PART 2: WHT 4 CHAPTERS + SUMMARY TABLES)
+        // -------------------------------------------------------------------------
+        const chaptersData = [
+            // ================= PART 1: PERSONAL INCOME TAX (7 CHAPTERS) =================
+            {
+                id: 'pit-ch1',
+                category: 'pit',
+                badge: 'ส่วนที่ 1 • บทที่ 1',
+                title: 'ความรู้ทั่วไปเกี่ยวกับภาษีอากร (ความหมาย วัตถุประสงค์ ลักษณะภาษีที่ดี และโครงสร้างกฎหมาย)',
+                content: `
+                    <p class="mb-2"><strong>ภาษีอากร (Taxation)</strong> หมายถึง เงินหรือทรัพย์สินที่รัฐบาลบังคับจัดเก็บจากราษฎร (ทั้งบุคคลธรรมดาและนิติบุคคล) ตามบทบัญญัติแห่งกฎหมาย เพื่อนำไปใช้จ่ายในการบริหารประเทศและพัฒนาสังคม โดยผู้เสียภาษีไม่ได้รับสิ่งตอบแทนโดยตรงเป็นการเฉพาะเจาะจง</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700 mb-3">
+                        <li><strong>วัตถุประสงค์ในการเก็บภาษีอากร 4 ประการ:</strong> (1) เพื่อหารายได้ให้แก่รัฐบาลใช้จ่ายสาธารณะ (2) เพื่อกระจายรายได้และลดความเหลื่อมล้ำ (3) เพื่อควบคุมหรือส่งเสริมพฤติกรรมทางเศรษฐกิจและสังคม (4) เพื่อรักษาเสถียรภาพทางเศรษฐกิจ</li>
+                        <li><strong>ลักษณะของภาษีอากรที่ดี (หลัก Adam Smith):</strong> <strong>ความยุติธรรม (Equity)</strong> จัดเก็บตามความสามารถในการเสียภาษี, <strong>ความแน่นอน (Certainty)</strong> กฎหมายชัดเจนไม่คลุมเครือ, <strong>ความสะดวก (Convenience)</strong> วิธีการและเวลาจัดเก็บง่ายต่อการปฏิบัติ และ <strong>ประสิทธิภาพและประหยัด (Economy)</strong> ต้นทุนจัดเก็บของรัฐต่ำ</li>
+                        <li><strong>โครงสร้างกฎหมายภาษี 6 องค์ประกอบ:</strong> (1) ผู้มีหน้าที่เสียภาษี (2) ฐานภาษี (3) อัตราภาษี (4) วิธีการเสียภาษี (5) การขจัดข้อโต้แย้ง (อุทธรณ์) และ (6) บทลงโทษ</li>
+                        <li><strong>การจำแนกประเภทภาษี & ลำดับศักดิ์กฎหมาย:</strong> <em>ภาษีทางตรง</em> (ผลักภาระไม่ได้ เช่น ภาษีเงินได้บุคคลธรรมดา/นิติบุคคล) และ <em>ภาษีทางอ้อม</em> (ผลักภาระได้ เช่น VAT ภาษีธุรกิจเฉพาะ อากรแสตมป์) เรียงลำดับศักดิ์จาก รัฐธรรมนูญ $\\rightarrow$ พ.ร.บ. ประมวลรัษฎากร $\\rightarrow$ พ.ร.ก. $\\rightarrow$ พ.ร.ฎ. $\\rightarrow$ กฎกระทรวง $\\rightarrow$ ประกาศ/คำสั่งกรมสรรพากร</li>
+                    </ul>
+                `,
+                lawRef: 'รัฐธรรมนูญแห่งราชอาณาจักรไทย พ.ศ. 2560 มาตรา 50(9) บัญญัติว่า "บุคคลมีหน้าที่เสียภาษีอากรตามที่กฎหมายบัญญัติ" การจัดเก็บภาษีตามประมวลรัษฎากรจึงอาศัยอำนาจตาม พ.ร.บ. ให้ใช้บทบัญญัติแห่งประมวลรัษฎากร พ.ศ. 2481 (และฉบับแก้ไขเพิ่มเติมถึงปี 2569) ซึ่งเป็นกฎหมายแม่บทภายใต้ความรับผิดชอบของกรมสรรพากร'
+            },
+            {
+                id: 'pit-ch2',
+                category: 'pit',
+                badge: 'ส่วนที่ 1 • บทที่ 2',
+                title: 'ผู้มีหน้าที่เสียภาษีและหลักแหล่งเงินได้ (เกณฑ์ 180 วัน + นำเข้ามาในไทย)',
+                content: `
+                    <p class="mb-2"><strong>หน่วยภาษีเงินได้บุคคลธรรมดา 4 กลุ่ม:</strong> (1) บุคคลธรรมดา (รวมถึงผู้เยาว์ คนไร้ความสามารถ คนเสมือนไร้ความสามารถ) (2) ห้างหุ้นส่วนสามัญหรือคณะบุคคลที่มิใช่นิติบุคคล (3) ผู้ถึงแก่ความตายระหว่างปีภาษี และ (4) กองมรดกที่ยังไม่ได้แบ่ง</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>นิยามเงินได้พึงประเมิน (มาตรา 39):</strong> เงิน, ทรัพย์สินซึ่งอาจคิดคำนวณได้เป็นเงิน, ประโยชน์ใดๆ ซึ่งอาจคิดคำนวณได้เป็นเงิน (เช่น อยู่บ้านนายจ้างฟรี), เงินค่าภาษีอากรที่ผู้จ่ายเงินหรือผู้อื่นออกแทนให้ และเครดิตภาษีตามมาตรา 47 ทวิ</li>
+                        <li><strong>แหล่งเงินได้ในประเทศไทย (Source Rule):</strong> เกิดจากหน้าที่งานในไทย กิจการในไทย กิจการของนายจ้างในไทย หรือทรัพย์สินในไทย <strong>ต้องเสียภาษีในไทยเสมอ</strong> ไม่ว่าจะจ่ายในหรือนอกประเทศ และไม่ว่าจะอยู่ในไทยกี่วัน</li>
+                        <li><strong>แหล่งเงินได้นอกประเทศไทย (Residence Rule — อัปเดตปัจจุบัน):</strong> ต้องเสียภาษีในไทยก็ต่อเมื่อเข้าเงื่อนไขครบ 2 ข้อ คือ <strong>(1) เป็นผู้อยู่ในประเทศไทย</strong> (อยู่ในไทยรวมกันถึง <strong>180 วัน</strong> ในปีภาษีนั้น) <strong>และ (2) นำเงินได้นั้นเข้ามาในประเทศไทย</strong> (เสียภาษีในปีภาษีที่นำเงินได้นั้นเข้ามาในไทย)</li>
+                    </ul>
+                `,
+                lawRef: 'มาตรา 56, มาตรา 57, มาตรา 57 ทวิ และ มาตรา 57 ฉ (ผู้มีหน้าที่ยื่นรายการ 4 กลุ่มและสิทธิสามีภริยา), มาตรา 39 (นิยามเงินได้พึงประเมิน), มาตรา 41 วรรคหนึ่ง–สาม (หลักแหล่งเงินได้และเกณฑ์ 180 วัน) ประกอบกับ คำสั่งกรมสรรพากร ที่ ป.161/2566 และ ป.162/2566'
+            },
+            {
+                id: 'pit-ch3',
+                category: 'pit',
+                badge: 'ส่วนที่ 1 • บทที่ 3',
+                title: 'การยกเว้นภาษีเงินได้บุคคลธรรมดา (บุคคล / เงินได้ / 150,000 บาทแรก)',
+                content: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>บุคคลที่ได้รับยกเว้นภาษี:</strong> คณะทูต กงสุล และเจ้าหน้าที่ผู้เชี่ยวชาญขององค์การสหประชาชาติตามข้อตกลงระหว่างประเทศ</li>
+                        <li><strong>เงินได้ที่ได้รับยกเว้นภาษี (มาตรา 42 และกฎกระทรวง ฉบับที่ 126):</strong>
+                            <ul class="list-circle pl-5 mt-1 space-y-1 text-slate-600">
+                                <li>ค่าเบี้ยเลี้ยงหรือค่าพาหนะที่จ่ายไปโดยสุจริตตามความจำเป็นในการปฏิบัติหน้าที่</li>
+                                <li>ดอกเบี้ยเงินฝากออมทรัพย์รวมทุกธนาคารในประเทศไม่เกิน <strong>20,000 บาท</strong> ตลอดปีภาษี</li>
+                                <li>เงินรางวัลสลากกินแบ่งรัฐบาล สลากออมสิน และสลาก ธ.ก.ส.</li>
+                                <li>เงินได้จากการรับมรดก หรือจากการอุปการะ/ให้โดยเสน่หาตามธรรมจรรยา (ส่วนที่ไม่เกิน <strong>20 ล้านบาท</strong> จากบุพการี ผู้สืบสันดาน หรือคู่สมรส และส่วนที่ไม่เกิน <strong>10 ล้านบาท</strong> จากบุคคลอื่น)</li>
+                            </ul>
+                        </li>
+                        <li><strong>ภาษีเงินได้ที่ได้รับยกเว้น:</strong> บุคคลธรรมดาที่มีเงินได้สุทธิส่วนที่ไม่เกิน <strong>150,000 บาทแรก</strong> ได้รับยกเว้นภาษีเงินได้ (ไม่รวมกองมรดกที่ยังไม่ได้แบ่งและห้างหุ้นส่วนสามัญ/คณะบุคคล)</li>
+                    </ul>
+                `,
+                lawRef: 'มาตรา 42(1)–(29) (รายการเงินได้ที่ได้รับยกเว้นภาษี เช่น อนุ 1 ค่าเบี้ยเลี้ยง/พาหนะ, อนุ 9 ขายสังหาริมทรัพย์อันเป็นมรดก, อนุ 10 รับมรดก/ให้โดยเสน่หา, อนุ 26–29 วงเงิน 10–20 ล้านบาท), กฎกระทรวง ฉบับที่ 126 (พ.ศ. 2509) (ข้อ 2(4) สลากกินแบ่ง, ข้อ 2(38) ดอกเบี้ยออมทรัพย์ 20,000 บ.) และ พระราชกฤษฎีกา (ฉบับที่ 470) พ.ศ. 2551 (ยกเว้นเงินได้สุทธิ 150,000 บาทแรก)'
+            },
+            {
+                id: 'pit-ch4',
+                category: 'pit',
+                badge: 'ส่วนที่ 1 • บทที่ 4',
+                title: 'ประเภทเงินได้พึงประเมิน 8 ประเภท (มาตรา 40(1)–(8)) และการหักค่าใช้จ่าย',
+                content: `
+                    <div class="overflow-x-auto my-1">
+                        <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200">
+                            <thead class="bg-navy-900 text-white">
+                                <tr>
+                                    <th class="p-2 text-left border border-slate-300 w-32">ประเภทเงินได้</th>
+                                    <th class="p-2 text-left border border-slate-300">ลักษณะของเงินได้พึงประเมิน</th>
+                                    <th class="p-2 text-left border border-slate-300 w-52">เกณฑ์การหักค่าใช้จ่าย</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white">
+                                    <td class="p-2 font-bold border border-slate-200">40(1) จ้างแรงงาน</td>
+                                    <td class="p-2 border border-slate-200">เงินเดือน ค่าจ้าง เบี้ยเลี้ยง โบนัส บำเหน็จ บำนาญ ค่าเช่าบ้านจากนายจ้าง</td>
+                                    <td class="p-2 border border-slate-200">เหมา <strong>50%</strong> รวมกับ 40(2) ไม่เกิน <strong>100,000 บ.</strong></td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="p-2 font-bold border border-slate-200">40(2) รับทำงานให้</td>
+                                    <td class="p-2 border border-slate-200">ค่าธรรมเนียม ค่านายหน้า ค่าคอมมิชชั่น เบี้ยประชุม เงินอุดหนุนในงานที่ทำ</td>
+                                    <td class="p-2 border border-slate-200">เหมา <strong>50%</strong> รวมกับ 40(1) ไม่เกิน <strong>100,000 บ.</strong></td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="p-2 font-bold border border-slate-200">40(3) ค่าลิขสิทธิ์</td>
+                                    <td class="p-2 border border-slate-200">ค่าแห่งกู๊ดวิลล์ ค่าแห่งลิขสิทธิ์ หรือสิทธิอย่างอื่น เงินปีจากพินัยกรรม</td>
+                                    <td class="p-2 border border-slate-200">ตามจริง หรือเหมา <strong>50%</strong> ไม่เกิน <strong>100,000 บ.</strong></td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="p-2 font-bold border border-slate-200">40(4) การลงทุน</td>
+                                    <td class="p-2 border border-slate-200">ดอกเบี้ย เงินปันผล ส่วนแบ่งกำไร ผลประโยชน์จากการโอนหุ้น/คริปโทฯ</td>
+                                    <td class="p-2 border border-slate-200 text-rose-600 font-bold">หักค่าใช้จ่ายไม่ได้ (0 บาท)</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="p-2 font-bold border border-slate-200">40(5) ให้เช่าทรัพย์</td>
+                                    <td class="p-2 border border-slate-200">ให้เช่าทรัพย์สิน ผิดสัญญาเช่าซื้อ ผิดสัญญาซื้อขายเงินผ่อน</td>
+                                    <td class="p-2 border border-slate-200">ตามจริง หรือเหมา: บ้าน/รถ <strong>30%</strong>, ที่ดินเกษตร <strong>20%</strong>, ที่ดินอื่น <strong>15%</strong>, อื่นๆ <strong>10%</strong></td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="p-2 font-bold border border-slate-200">40(6) วิชาชีพอิสระ</td>
+                                    <td class="p-2 border border-slate-200">6 สาขา: กฎหมาย การประกอบโรคศิลปะ วิศวกรรม สถาปัตยกรรม บัญชี ประณีตศิลป์</td>
+                                    <td class="p-2 border border-slate-200">ตามจริง หรือเหมา: โรคศิลปะ <strong>60%</strong> และอีก 5 สาขา <strong>30%</strong></td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <td class="p-2 font-bold border border-slate-200">40(7) รับเหมา</td>
+                                    <td class="p-2 border border-slate-200">รับเหมาที่ผู้รับเหมาต้องลงทุนจัดหาสัมภาระในส่วนสำคัญนอกจากเครื่องมือ</td>
+                                    <td class="p-2 border border-slate-200">ตามจริง หรือเหมา <strong>60%</strong></td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="p-2 font-bold border border-slate-200">40(8) ธุรกิจอื่นๆ</td>
+                                    <td class="p-2 border border-slate-200">การธุรกิจ การพาณิชย์ การเกษตร อุตสาหกรรม ขนส่ง ออนไลน์ และเงินได้อื่น</td>
+                                    <td class="p-2 border border-slate-200">ตามจริง หรือเหมา <strong>40% หรือ 60%</strong> ตาม พ.ร.ฎ.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `,
+                lawRef: 'มาตรา 40(1)–(8) (แบ่งประเภทเงินได้ทั้ง 8 ประเภท), มาตรา 42 ทวิ (หักเหมา 40(1)-(2)), มาตรา 42 ตรี (หักค่าใช้จ่าย 40(3)) และ มาตรา 43–46 ประกอบกับ พระราชกฤษฎีกา (ฉบับที่ 11) พ.ศ. 2502 (อัตราหักค่าใช้จ่ายเหมาสำหรับประเภทที่ 5–8)'
+            },
+            {
+                id: 'pit-ch5',
+                category: 'pit',
+                badge: 'ส่วนที่ 1 • บทที่ 5',
+                title: 'การหักลดหย่อนกรณีทั่วไป และกรณีพิเศษ (มาตรา 47)',
+                content: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>ลดหย่อนส่วนตัวและครอบครัว:</strong> ส่วนตัว <strong>60,000 บ.</strong> • คู่สมรสไม่มีเงินได้ <strong>60,000 บ.</strong> • บุตรคนละ <strong>30,000 บ.</strong> (บุตรคนที่ 2 เป็นต้นไปที่เกิดตั้งแต่ปี 2561 ได้ <strong>60,000 บ.</strong>) • ค่าฝากครรภ์และคลอดบุตรตามจริงครรภ์ละไม่เกิน <strong>60,000 บ.</strong> • อุปการะบิดามารดา (อายุ 60 ปีขึ้นไป เงินได้ไม่เกิน 30,000 บ.) คนละ <strong>30,000 บ.</strong> • อุปการะคนพิการ/ทุพพลภาพคนละ <strong>60,000 บ.</strong></li>
+                        <li><strong>ประกัน การออม และบริจาค:</strong> ประกันสังคมตามจริง • ประกันชีวิตทั่วไปไม่เกิน <strong>100,000 บ.</strong> • ประกันสุขภาพตนเองไม่เกิน <strong>25,000 บ.</strong> (รวมประกันชีวิตไม่เกิน 100,000 บ.) • กองทุน PVD/กบข./RMF/บำนาญ รวมไม่เกิน <strong>500,000 บ.</strong> • Thai ESG • ดอกเบี้ยบ้านไม่เกิน <strong>100,000 บ.</strong> • บริจาคการศึกษา/กีฬา/รพ.รัฐ <strong>2 เท่า</strong> และบริจาคทั่วไป 1 เท่า (ไม่เกิน 10% ของเงินได้หลังหักค่าใช้จ่ายและลดหย่อนอื่น)</li>
+                        <li><strong>กรณีพิเศษ:</strong> <em>สามีภริยาต่างมีเงินได้</em> หักส่วนตัวได้คนละ 60,000 บ. และหักบุตรได้เต็มจำนวนทั้งสองฝ่าย • <em>ผู้มิได้อยู่ในไทย</em> หักคู่สมรสและบุตรได้เฉพาะที่อยู่ในไทย • <em>ผู้ถึงแก่ความตาย</em> หักได้เสมือนมีชีวิตทั้งปี • <em>กองมรดกที่ยังไม่ได้แบ่ง</em> หักได้เฉพาะส่วนตัว <strong>60,000 บ.</strong> เท่านั้น • <em>ห้างหุ้นส่วนสามัญ/คณะบุคคล</em> หักได้คนละ 60,000 บ. รวมไม่เกิน <strong>120,000 บ.</strong></li>
+                    </ul>
+                `,
+                lawRef: 'มาตรา 47(1)–(7) (รายการหักลดหย่อนพื้นฐาน กรณีผู้ไม่ได้อยู่ในไทย กรณีถึงแก่ความตาย กองมรดก ห้างหุ้นส่วนสามัญ/คณะบุคคล และเงินบริจาค) ประกอบกับ กฎกระทรวง ฉบับที่ 126 และ พ.ร.ฎ. ที่เกี่ยวข้อง (ประกันสุขภาพ RMF Thai ESG และบริจาค 2 เท่า)'
+            },
+            {
+                id: 'pit-ch6',
+                category: 'pit',
+                badge: 'ส่วนที่ 1 • บทที่ 6',
+                title: 'การคำนวณภาษีสิ้นปี (วิธีที่ 1 vs วิธีที่ 2 มาตรา 48(2)) และภาษีครึ่งปี (ภ.ง.ด.94)',
+                content: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>วิธีที่ 1 คำนวณจากเงินได้สุทธิ (มาตรา 48(1)):</strong> นำ <em>เงินได้พึงประเมิน − ค่าใช้จ่าย − ค่าลดหย่อน = เงินได้สุทธิ</em> คูณอัตราภาษีก้าวหน้า 0%–35% (0–150,000 ยกเว้น | 150,001–300,000 เสีย 5% | 300,001–500,000 เสีย 10% | 500,001–750,000 เสีย 15% | 750,001–1,000,000 เสีย 20% | 1,000,001–2,000,000 เสีย 25% | 2,000,001–5,000,000 เสีย 30% | เกิน 5 ล้าน เสีย 35%)</li>
+                        <li><strong>วิธีที่ 2 คำนวณขั้นต่ำจากยอดเงินได้พึงประเมิน (มาตรา 48(2)):</strong> บังคับใช้เมื่อมีเงินได้ <strong>40(2)–(8) ตั้งแต่ 120,000 บาทขึ้นไป</strong> ให้นำยอดเงินได้ 40(2)–(8) คูณ <strong>0.5%</strong> (หากคำนวณได้ไม่เกิน 5,000 บาท ให้ยกเว้นวิธีที่ 2) แล้วนำมาเปรียบเทียบกับวิธีที่ 1 <strong>ให้เสียภาษีตามวิธีที่คำนวณได้มากกว่า</strong></li>
+                        <li><strong>การเสียภาษีครึ่งปี ภ.ง.ด.94 (มาตรา 56 ทวิ):</strong> เฉพาะผู้มีเงินได้ <strong>40(5), (6), (7), (8)</strong> ที่ได้รับช่วงเดือน ม.ค.–มิ.ย. ให้ยื่นแบบ <strong>ภ.ง.ด.94</strong> ภายในเดือนกันยายน โดยหักค่าลดหย่อนส่วนตัว/ครอบครัวได้ <strong>กึ่งหนึ่ง (50%)</strong> และนำภาษีที่ชำระไว้ไปเป็นเครดิตหักออกจากภาษีสิ้นปีได้ (มาตรา 60)</li>
+                    </ul>
+                `,
+                lawRef: 'มาตรา 48(1) และ บัญชีอัตราภาษีเงินได้ท้ายหมวด 3 ลักษณะ 2 (อัตราก้าวหน้า 5%–35%), มาตรา 48(2) (คำนวณขั้นต่ำ 0.5% ยกเว้นไม่เกิน 5,000 บาท), มาตรา 56 ทวิ (การเสียภาษีครึ่งปี ภ.ง.ด.94) และ มาตรา 60 (นำภาษีครึ่งปีมาเป็นเครดิตสิ้นปี)'
+            },
+            {
+                id: 'pit-ch7',
+                category: 'pit',
+                badge: 'ส่วนที่ 1 • บทที่ 7',
+                title: 'การยื่นแบบ ผ่อนชำระ 3 งวด Final Tax การขอคืนภาษี และบทลงโทษ',
+                content: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>เกณฑ์ขั้นต่ำที่ต้องยื่นแบบ (มาตรา 56) & กำหนดเวลา:</strong> โสดมี 40(1) อย่างเดียวเกิน 120,000 บ. (มีคู่สมรสเกิน 220,000 บ.) หรือมีเงินได้อื่นเกิน 60,000 บ. (มีคู่สมรสเกิน 120,000 บ.) ยื่น <strong>ภ.ง.ด.90 / ภ.ง.ด.91</strong> ภายในวันที่ 31 มี.ค. ปีถัดไป (ออนไลน์ขยายถึง 8 เม.ย.)</li>
+                        <li><strong>การผ่อนชำระ 3 งวด (มาตรา 64):</strong> หากภาษีต้องชำระตั้งแต่ <strong>3,000 บาทขึ้นไป</strong> ขอผ่อนได้ 3 งวดเท่าๆ กันโดยไม่เสียเงินเพิ่ม</li>
+                        <li><strong>เงินได้ที่แยกคำนวณต่างหาก (Final Tax — มาตรา 48(3)–(5)):</strong> ดอกเบี้ย (15%), เงินปันผล (10%), ขายอสังหาฯ อันเป็นมรดกหรือที่ได้มาโดยมิได้มุ่งค้า/หากำไร, เงินที่นายจ้างจ่ายครั้งเดียวเพราะออกจากงาน (ทำงาน <strong>5 ปีขึ้นไป</strong> คำนวณแยกในใบแนบ)</li>
+                        <li><strong>การขอคืนภาษี & โทษ:</strong> ขอคืนภาษีได้ภายใน <strong>3 ปี</strong> (มาตรา 27 ตรี) • ชำระล่าช้าเสีย <strong>เงินเพิ่ม 1.5% ต่อเดือน</strong> หรือเศษของเดือน (ไม่เกินภาษีที่ต้องชำระ — มาตรา 27) • เบี้ยปรับ <strong>1–2 เท่า</strong> (มาตรา 22, 26) • ไม่ยื่นแบบปรับอาญาไม่เกิน 2,000 บ. (มาตรา 35) เจตนาหลีกเลี่ยงจำคุก 3 เดือน–7 ปี และปรับ 2,000–200,000 บ. (มาตรา 37)</li>
+                    </ul>
+                `,
+                lawRef: 'มาตรา 56 (เกณฑ์เงินได้ขั้นต่ำ), มาตรา 64 (ผ่อนชำระ 3 งวด), มาตรา 48(3)–(5) (Final Tax), มาตรา 27 ตรี (ขอคืนภาษีภายใน 3 ปี), มาตรา 22 และ 26 (เบี้ยปรับ 1–2 เท่า), มาตรา 27 (เงินเพิ่ม 1.5%/เดือน), มาตรา 35 และ 37 (โทษทางอาญา)'
+            },
+
+            // ================= PART 2: WITHHOLDING TAX (4 CHAPTERS) =================
+            {
+                id: 'wht-ch1',
+                category: 'wht',
+                badge: 'ส่วนที่ 2 • บทที่ 1',
+                title: 'ความรู้ทั่วไปเกี่ยวกับภาษีหัก ณ ที่จ่าย (หลัก 3 คำถาม ฐานก่อน VAT และเกณฑ์ 1,000 บาท)',
+                content: `
+                    <p class="mb-2"><strong>ภาษีเงินได้หัก ณ ที่จ่าย (Withholding Tax)</strong> คือ กลไกการจัดเก็บภาษีล่วงหน้า โดยกฎหมายกำหนดให้ <strong>"ผู้จ่ายเงิน"</strong> หักภาษีออกจากเงินที่จ่ายให้ <strong>"ผู้รับเงิน"</strong> นำส่งกรมสรรพากร พร้อมออกหนังสือรับรอง 50 ทวิ ให้ผู้รับเงินเก็บไว้เป็นเครดิตภาษี</p>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-navy-900 mb-2">
+                        <strong>เคล็ดลับ 3 คำถามก่อนจ่ายเงิน:</strong> (1) ผู้จ่ายเป็นใคร? (2) จ่ายค่าอะไร (40(1)–(8))? และ (3) ผู้รับเป็นใคร (บุคคลธรรมดาในไทย/นอกไทย, นิติบุคคลในไทย/นอกไทย)?
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                        <li><strong>4 กลุ่มกฎหมายกำหนดการหัก:</strong> (1) จ่ายบุคคลธรรมดาตาม <strong>มาตรา 50</strong> (2) รัฐบาลจ่ายตาม <strong>มาตรา 50(4) / มาตรา 69 ทวิ</strong> (3) จ่ายบริษัทต่างประเทศตาม <strong>มาตรา 70</strong> และ (4) จ่ายในประเทศตามคำสั่งกรมสรรพากรที่ออกโดยอาศัย <strong>มาตรา 3 เตรส</strong></li>
+                        <li><strong>หลักปฏิบัติสำคัญ:</strong> คำนวณจาก <strong>ฐานก่อนบวก VAT 7%</strong> • จ่ายตามสัญญารายหนึ่งๆ ตั้งแต่ <strong>1,000 บาทขึ้นไป</strong> (คำสั่ง ท.ป.4/2528) • หากผู้จ่ายออกภาษีให้แทน ภาษีที่ออกแทนถือเป็นเงินได้ของผู้รับด้วย</li>
+                    </ul>
+                `,
+                lawRef: 'มาตรา 3 เตรส (ให้อำนาจอธิบดีออกคำสั่งกำหนดการหักภาษี ณ ที่จ่าย), มาตรา 50, มาตรา 69 ทวิ, มาตรา 70 และ คำสั่งกรมสรรพากร ที่ ท.ป.4/2528 (กำหนดหลักเกณฑ์ อัตรา และเกณฑ์ขั้นต่ำ 1,000 บาท)'
+            },
+            {
+                id: 'wht-ch2',
+                category: 'wht',
+                badge: 'ส่วนที่ 2 • บทที่ 2',
+                title: 'การหัก ณ ที่จ่ายสำหรับเงินได้แต่ละประเภท 40(1)–(8) (อัปเดตครบทุกกรณี)',
+                content: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>40(1) เงินเดือน และ 40(2) ค่านายหน้า:</strong> เงินเดือนคำนวณแบบ <em>เสมือนจ่ายทั้งปี</em> (อ้างอิงแบบ <strong>ล.ย.01</strong>) • เงินออกจากงานคำนวณแยก • จ่ายค่านายหน้าให้นิติบุคคลในไทยหัก <strong>3%</strong></li>
+                        <li><strong>40(3) ค่าลิขสิทธิ์ และ 40(4) ดอกเบี้ย/เงินปันผล/คริปโทฯ:</strong> ค่าลิขสิทธิ์จ่ายนิติบุคคลในไทยหัก <strong>3%</strong> • ดอกเบี้ยจ่ายบุคคลธรรมดาหัก <strong>15%</strong>, จ่ายนิติบุคคลหัก <strong>1%</strong> • เงินปันผลหัก <strong>10%</strong> • ผลประโยชน์จากคริปโทเคอร์เรนซี/โทเคนดิจิทัลหัก <strong>15%</strong></li>
+                        <li><strong>40(5) ค่าเช่า และ 40(6) วิชาชีพอิสระ:</strong> ค่าเช่าทรัพย์สินหัก <strong>5%</strong> • วิชาชีพอิสระ 6 สาขาหัก <strong>3%</strong> • รัฐบาลจ่ายหัก <strong>1%</strong> (ม.50(4) / ม.69 ทวิ)</li>
+                        <li><strong>40(7), 40(8) ขายอสังหาฯ และธุรกิจ:</strong> ขายอสังหาฯ บุคคลธรรมดาหักตามปีถือครอง (ม.50(5)), นิติบุคคลหัก <strong>1%</strong> (ม.69 ตรี) • พืชผลเกษตร <strong>0.75%</strong> • รับจ้างทำของ/บริการ/ส่งเสริมการขาย <strong>3%</strong> (ไม่มีสำนักงานถาวรในไทย <strong>5%</strong>) • โฆษณา <strong>2%</strong> • ประกันวินาศภัย/ขนส่ง/เพชรพลอยยังไม่เจียระไน <strong>1%</strong> • รางวัลชิงโชค/นักแสดง <strong>5%</strong></li>
+                        <li><strong>จ่ายบริษัทต่างประเทศ (มาตรา 70):</strong> เงินได้ 40(2)–(6) หัก <strong>15%</strong> (เงินปันผล <strong>10%</strong>) เว้นแต่ยกเว้นหรือลดอัตราตาม <strong>อนุสัญญาภาษีซ้อน (DTA)</strong></li>
+                    </ul>
+                `,
+                lawRef: 'มาตรา 50(1)–(6), มาตรา 69 ทวิ, มาตรา 69 ตรี, มาตรา 70, คำสั่งกรมสรรพากร ที่ ท.ป.4/2528, พ.ร.ก. แก้ไขเพิ่มเติมประมวลรัษฎากร (ฉบับที่ 19) พ.ศ. 2561 (คริปโทฯ 15%) และ อนุสัญญาเพื่อการเว้นการเก็บภาษีซ้อน (DTA)'
+            },
+            {
+                id: 'wht-ch3',
+                category: 'wht',
+                badge: 'ส่วนที่ 2 • บทที่ 3',
+                title: 'หน้าที่ แบบแสดงรายการ (ภ.ง.ด.1–54) ความรับผิด และ e-Withholding Tax',
+                content: `
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>หน้าที่และกำหนดเวลา:</strong> ออกหนังสือรับรองการหักภาษี ณ ที่จ่าย (<strong>ใบ 50 ทวิ</strong>) และยื่นแบบนำส่งภายในวันที่ <strong>7 ของเดือนถัดไป</strong> (ยื่นออนไลน์ขยายถึงวันที่ <strong>15 ของเดือนถัดไป</strong>)</li>
+                        <li><strong>แบบแสดงรายการที่ต้องใช้:</strong> <strong>ภ.ง.ด.1</strong> (เงินเดือน/ค่านายหน้า บุคคลธรรมดา + สรุปประจำปี <strong>ภ.ง.ด.1 ก</strong>), <strong>ภ.ง.ด.2</strong> (ค่าลิขสิทธิ์/ดอกเบี้ย/ปันผล บุคคลธรรมดา), <strong>ภ.ง.ด.3</strong> (ค่าเช่า/บริการ/รับเหมา/ขนส่ง บุคคลธรรมดา), <strong>ภ.ง.ด.53</strong> (จ่ายให้นิติบุคคลในไทย) และ <strong>ภ.ง.ด.54</strong> (จ่ายไปต่างประเทศ ม.70)</li>
+                        <li><strong>ความรับผิดและ Final Tax:</strong> ไม่หักหรือไม่นำส่งต้องรับผิดร่วมกับผู้มีเงินได้ (<strong>มาตรา 54</strong>) และเสีย <strong>เงินเพิ่ม 1.5% ต่อเดือน</strong> (<strong>มาตรา 27</strong>) • ผู้รับเงินบุคคลธรรมดาสามารถเลือกใช้สิทธิ Final Tax ไม่รวมคำนวณสิ้นปีสำหรับดอกเบี้ย 15% และปันผล 10%</li>
+                        <li><strong>ระบบ e-Withholding Tax:</strong> จ่ายเงินผ่านธนาคารผู้ให้บริการ ธนาคารจะหักภาษี นำส่งสรรพากร และออกหลักฐานอิเล็กทรอนิกส์ให้อัตโนมัติ พร้อมสิทธิลดอัตราหัก ณ ที่จ่ายจาก 3% เหลือ 1% ตามเงื่อนไขกฎหมาย</li>
+                    </ul>
+                `,
+                lawRef: 'มาตรา 50 ทวิ (ใบรับรอง 50 ทวิ), มาตรา 52 (กำหนดส่งวันที่ 7), มาตรา 54 (ความรับผิดร่วม), มาตรา 27 (เงินเพิ่ม 1.5%), มาตรา 58 (แบบสรุป ภ.ง.ด.1 ก) และ กฎกระทรวง ฉบับที่ 361 (พ.ศ. 2563) ว่าด้วยการนำส่งภาษีผ่านระบบอิเล็กทรอนิกส์ (e-Withholding Tax)'
+            },
+            {
+                id: 'wht-ch4',
+                category: 'wht',
+                badge: 'ส่วนที่ 2 • บทที่ 4',
+                title: 'กฎหมายที่เกี่ยวข้องและ VAT e-Service (ความเชื่อมโยง ม.70 / ภ.ง.ด.54 กับ ม.83/6 / ภ.พ.36)',
+                content: `
+                    <p class="mb-2">เมื่อผู้ประกอบการในไทยซื้อบริการดิจิทัล โฆษณาออนไลน์ ซอฟต์แวร์ หรือระบบ Cloud จากแพลตฟอร์มต่างประเทศ ต้องพิจารณาภาษี 2 ประเภทควบคู่กัน ได้แก่ <strong>ภาษีเงินได้หัก ณ ที่จ่าย (มาตรา 70 / ภ.ง.ด.54)</strong> และ <strong>ภาษีมูลค่าเพิ่มนำส่งแทน (มาตรา 83/6 / ภ.พ.36)</strong></p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                        <li><strong>กรณี B2C (แพลตฟอร์มต่างชาติให้บริการแก่บุคคลธรรมดาในไทย):</strong> หากแพลตฟอร์มต่างประเทศมีรายรับจากการให้บริการทางอิเล็กทรอนิกส์เกิน <strong>1.8 ล้านบาทต่อปี</strong> ต้องจดทะเบียน VAT และนำส่ง VAT 7% ให้กรมสรรพากรเอง (Pay-Only VAT)</li>
+                        <li><strong>กรณี B2B (บริษัท/ผู้ประกอบการที่จด VAT ในไทยซื้อบริการจากแพลตฟอร์มต่างชาติ):</strong> แพลตฟอร์มต่างชาติจะไม่เรียกเก็บ VAT 7% แต่ผู้ประกอบการจด VAT ในไทยมีหน้าที่ยื่นนำส่ง <strong>VAT 7% แทนด้วยแบบ ภ.พ.36</strong> ภายในวันที่ 7 ของเดือนถัดไป (ออนไลน์วันที่ 15) และนำไปใช้เป็นภาษีซื้อได้ พร้อมตรวจสอบว่าเงินได้เข้าลักษณะค่าลิขสิทธิ์ตามมาตรา 40(3) ที่ต้องหัก <strong>15% (ภ.ง.ด.54)</strong> ตามมาตรา 70 หรือไม่</li>
+                    </ul>
+                `,
+                lawRef: 'พระราชบัญญัติแก้ไขเพิ่มเติมประมวลรัษฎากร (ฉบับที่ 53) พ.ศ. 2564 (แก้ไขเพิ่มเติมมาตรา 83/6 และมาตรา 85/3 เกี่ยวกับ VAT e-Service และการยื่นแบบ ภ.พ.36) ประกอบกับ มาตรา 70 (การหักภาษีเงินได้จ่ายไปต่างประเทศด้วยแบบ ภ.ง.ด.54)'
+            },
+
+            // ================= SUMMARY REFERENCE TABLES =================
+            {
+                id: 'tbl-summary',
+                category: 'tables',
+                badge: 'ตารางสรุปอ้างอิงด่วน',
+                title: 'ตารางสรุปอัตราภาษีเงินได้บุคคลธรรมดา & อัตราภาษีหัก ณ ที่จ่าย 2569',
+                content: `
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="text-sm font-bold text-navy-900 mb-1.5">1. ตารางสรุปอัตราหักภาษี ณ ที่จ่าย และแบบแสดงรายการที่พบบ่อย</h4>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200">
+                                    <thead class="bg-navy-900 text-white">
+                                        <tr>
+                                            <th class="p-2 text-left border border-slate-300">รายการจ่ายเงิน</th>
+                                            <th class="p-2 text-center border border-slate-300">อัตราภาษี</th>
+                                            <th class="p-2 text-center border border-slate-300">ผู้รับ: บุคคลธรรมดา</th>
+                                            <th class="p-2 text-center border border-slate-300">ผู้รับ: นิติบุคคลไทย</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="bg-white"><td class="p-2 border border-slate-200">เงินเดือน ค่าจ้าง โบนัส 40(1)</td><td class="p-2 text-center font-bold border border-slate-200">ก้าวหน้า 0–35%</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.1</td><td class="p-2 text-center text-slate-400 border border-slate-200">-</td></tr>
+                                        <tr class="bg-slate-50"><td class="p-2 border border-slate-200">ค่าเช่าทรัพย์สิน 40(5)</td><td class="p-2 text-center font-bold text-navy-900 border border-slate-200">5%</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.3</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.53</td></tr>
+                                        <tr class="bg-white"><td class="p-2 border border-slate-200">ค่าบริการ / รับจ้างทำของ / วิชาชีพอิสระ / ค่านายหน้า</td><td class="p-2 text-center font-bold text-navy-900 border border-slate-200">3% (e-WHT 1%)</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.1 / ภ.ง.ด.3</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.53</td></tr>
+                                        <tr class="bg-slate-50"><td class="p-2 border border-slate-200">ค่าโฆษณา 40(8)</td><td class="p-2 text-center font-bold text-navy-900 border border-slate-200">2%</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.3</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.53</td></tr>
+                                        <tr class="bg-white"><td class="p-2 border border-slate-200">ค่าขนส่ง / เบี้ยประกันวินาศภัย / รัฐบาลจ่าย</td><td class="p-2 text-center font-bold text-navy-900 border border-slate-200">1%</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.3</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.53</td></tr>
+                                        <tr class="bg-slate-50"><td class="p-2 border border-slate-200">พืชผลทางการเกษตรบางชนิด</td><td class="p-2 text-center font-bold text-navy-900 border border-slate-200">0.75%</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.3</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.53</td></tr>
+                                        <tr class="bg-white"><td class="p-2 border border-slate-200">รางวัลชิงโชค / นักแสดงในไทย / ไม่มีสำนักงานถาวร</td><td class="p-2 text-center font-bold text-navy-900 border border-slate-200">5%</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.3</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.53</td></tr>
+                                        <tr class="bg-slate-50"><td class="p-2 border border-slate-200">เงินปันผล 40(4)(ข) (ทั้งในไทยและต่างประเทศ)</td><td class="p-2 text-center font-bold text-navy-900 border border-slate-200">10%</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.2</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.53 / ภ.ง.ด.54</td></tr>
+                                        <tr class="bg-white"><td class="p-2 border border-slate-200">ดอกเบี้ย / ค่าลิขสิทธิ์ / คริปโทฯ จ่ายบุคคลธรรมดาหรือต่างชาติ</td><td class="p-2 text-center font-bold text-navy-900 border border-slate-200">15%</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.2</td><td class="p-2 text-center border border-slate-200">ภ.ง.ด.54 (ต่างชาติ)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                lawRef: 'รวบรวมจากบัญชีอัตราภาษีเงินได้ท้ายหมวด 3 ลักษณะ 2, มาตรา 50, มาตรา 69 ทวิ, มาตรา 70, คำสั่งกรมสรรพากร ที่ ท.ป.4/2528 และกฎกระทรวง ฉบับที่ 361 (พ.ศ. 2563)'
+            }
+        ];
+
+        // -------------------------------------------------------------------------
+        // 2. QUIZ DATASET (12 QUESTIONS: 6 PIT + 6 WHT & VAT e-Service)
+        // -------------------------------------------------------------------------
+        const quizQuestions = [
+            {
+                cat: 'ส่วนที่ 1: หลักแหล่งเงินได้ (มาตรา 41)',
+                q: 'นายก้องอยู่ในประเทศไทยในปีภาษี 2569 รวมทั้งสิ้น 195 วัน และมีกำไรจากการขายหุ้นในตลาดหลักทรัพย์ต่างประเทศ แต่ยังไม่โอนเงินจำนวนนี้เข้ามาในประเทศไทย นายก้องต้องเสียภาษีเงินได้ในไทยหรือไม่?',
+                options: [
+                    'ต้องเสียทันที เพราะนายก้องอยู่ในประเทศไทยถึง 180 วันแล้ว',
+                    'ยังไม่ต้องเสีย เพราะแม้จะอยู่ในไทยถึง 180 วัน แต่ยังไม่ได้นำเงินได้นั้นเข้ามาในประเทศไทย',
+                    'ต้องเสียครึ่งหนึ่งของภาษีที่คำนวณได้',
+                    'ได้รับยกเว้นตลอดไป แม้จะโอนเงินเข้ามาในไทยในปีถัดไปก็ตาม'
+                ],
+                answer: 1,
+                explanation: 'ตามมาตรา 41 วรรคสอง และคำสั่งกรมสรรพากร ที่ ป.161/2566 เงินได้จากแหล่งนอกประเทศจะเสียภาษีในไทยเมื่อเข้าเงื่อนไขครบ 2 ข้อ คือ (1) อยู่ในไทยรวมถึง 180 วันในปีภาษี และ (2) นำเงินได้นั้นเข้ามาในประเทศไทย โดยเสียภาษีในปีภาษีที่นำเงินเข้ามา'
+            },
+            {
+                cat: 'ส่วนที่ 1: การยกเว้นภาษี (มาตรา 42 & กฎกระทรวง 126)',
+                q: 'เงินได้ในข้อใดต่อไปนี้ "ได้รับยกเว้น" ไม่ต้องนำมารวมคำนวณเพื่อเสียภาษีเงินได้บุคคลธรรมดา?',
+                options: [
+                    'เงินโบนัสประจำปีที่ได้รับจากนายจ้าง 50,000 บาท',
+                    'ดอกเบี้ยเงินฝากออมทรัพย์รวมทุกธนาคารในประเทศทั้งปี 18,000 บาท',
+                    'ค่านายหน้าจากการขายที่ดิน 100,000 บาท',
+                    'ค่าเช่าคอนโดมิเนียมที่ได้รับจากผู้เช่าเดือนละ 10,000 บาท'
+                ],
+                answer: 1,
+                explanation: 'ตามกฎกระทรวง ฉบับที่ 126 (พ.ศ. 2509) ข้อ 2(38) ดอกเบี้ยเงินฝากประเภทออมทรัพย์จากธนาคารในประเทศรวมกันทุกบัญชีไม่เกิน 20,000 บาท ตลอดปีภาษี ได้รับยกเว้นภาษีเงินได้บุคคลธรรมดา'
+            },
+            {
+                cat: 'ส่วนที่ 1: ประเภทเงินได้และการหักค่าใช้จ่าย (มาตรา 40)',
+                q: 'ข้อใดกล่าวถึงเกณฑ์การหักค่าใช้จ่ายเหมาของเงินได้พึงประเมินตามมาตรา 40 ได้ถูกต้องที่สุด?',
+                options: [
+                    'เงินได้ 40(1) และ 40(2) หักค่าใช้จ่ายเหมาได้ประเภทละ 100,000 บาท (รวม 200,000 บาท)',
+                    'เงินได้ 40(4) ดอกเบี้ยและเงินปันผล หักค่าใช้จ่ายเหมาได้ 30%',
+                    'เงินได้ 40(6) วิชาชีพอิสระ การประกอบโรคศิลปะ หักค่าใช้จ่ายเหมาได้ 60%',
+                    'เงินได้ 40(7) รับเหมาทั้งค่าแรงและค่าของ หักค่าใช้จ่ายไม่ได้'
+                ],
+                answer: 2,
+                explanation: 'ตาม พ.ร.ฎ. (ฉบับที่ 11) เงินได้วิชาชีพอิสระ 40(6) สาขาการประกอบโรคศิลปะ หักค่าใช้จ่ายเหมาได้ 60% (ส่วนอีก 5 สาขาหักได้ 30%) ส่วน 40(1) และ 40(2) หักรวมกันไม่เกิน 100,000 บาท และ 40(4) หักค่าใช้จ่ายไม่ได้'
+            },
+            {
+                cat: 'ส่วนที่ 1: การหักลดหย่อน (มาตรา 47)',
+                q: 'หน่วยภาษี "กองมรดกที่ยังไม่ได้แบ่ง" สามารถหักลดหย่อนตามมาตรา 47 ได้เป็นจำนวนเงินเท่าใด?',
+                options: [
+                    'หักลดหย่อนส่วนตัวได้ 60,000 บาท เพียงรายการเดียวเท่านั้น',
+                    'หักลดหย่อนส่วนตัว 60,000 บาท และหักลดหย่อนบุตรของผู้ตายได้ตามปกติ',
+                    'หักลดหย่อนส่วนตัวได้ 120,000 บาท',
+                    'ไม่สามารถหักลดหย่อนใดๆ ได้เลย'
+                ],
+                answer: 0,
+                explanation: 'ตามมาตรา 47(5) กองมรดกที่ยังไม่ได้แบ่งให้หักลดหย่อนได้เฉพาะค่าลดหย่อนส่วนตัวเป็นจำนวน 60,000 บาท เท่านั้น ไม่สามารถหักลดหย่อนรายการอื่นได้'
+            },
+            {
+                cat: 'ส่วนที่ 1: การคำนวณภาษีสิ้นปี (มาตรา 48(2))',
+                q: 'ผู้มีเงินได้ประเภทที่ 2–8 จะต้องเสียภาษีตามวิธีที่ 2 (อัตราร้อยละ 0.5 ของยอดเงินได้พึงประเมิน) ก็ต่อเมื่อเข้าเงื่อนไขใด?',
+                options: [
+                    'มีเงินได้ 40(2)–(8) ตั้งแต่ 60,000 บาทขึ้นไป',
+                    'มีเงินได้ 40(2)–(8) ตั้งแต่ 120,000 บาทขึ้นไป คำนวณ 0.5% แล้วได้ภาษีเกิน 5,000 บาท และสูงกว่าวิธีที่ 1',
+                    'มีเงินเดือน 40(1) อย่างเดียวเกิน 1,000,000 บาท',
+                    'มีเงินได้สุทธิไม่เกิน 150,000 บาท'
+                ],
+                answer: 1,
+                explanation: 'ตามมาตรา 48(2) หากมีเงินได้ 40(2)–(8) ตั้งแต่ 120,000 บาทขึ้นไป ให้นำยอดเงินได้คูณ 0.5% แต่หากคำนวณได้ไม่เกิน 5,000 บาท ให้ยกเว้นวิธีที่ 2 แต่ถ้าเกิน 5,000 บาท ให้เปรียบเทียบกับวิธีที่ 1 และเสียตามจำนวนที่มากกว่า'
+            },
+            {
+                cat: 'ส่วนที่ 1: การยื่นแบบ ผ่อนชำระ และโทษ (มาตรา 56 ทวิ, 64, 27)',
+                q: 'ข้อใดกล่าวถูกต้องเกี่ยวกับการเสียภาษีครึ่งปี การผ่อนชำระ และเงินเพิ่ม?',
+                options: [
+                    'ภาษีครึ่งปี (ภ.ง.ด.94) ใช้สำหรับเงินได้ 40(1)–(4) ยื่นภายในเดือนกันยายน',
+                    'หากมีภาษีสิ้นปีต้องชำระตั้งแต่ 3,000 บาทขึ้นไป ขอผ่อนได้ 3 งวดเท่าๆ กันโดยไม่เสียเงินเพิ่ม',
+                    'หากชำระภาษีล่าช้า ต้องเสียเงินเพิ่มในอัตราร้อยละ 2.5 ต่อเดือน',
+                    'การขอคืนภาษีเงินได้บุคคลธรรมดา ต้องยื่นคำร้องภายใน 1 ปี'
+                ],
+                answer: 1,
+                explanation: 'ตามมาตรา 64 หากภาษีต้องชำระตั้งแต่ 3,000 บาทขึ้นไป ขอผ่อนชำระได้ 3 งวดเท่าๆ กันโดยไม่เสียเงินเพิ่ม (ส่วนภาษีครึ่งปี ภ.ง.ด.94 ใช้กับ 40(5)–(8), เงินเพิ่มคือ 1.5%/เดือน และขอคืนภาษีภายใน 3 ปี)'
+            },
+            {
+                cat: 'ส่วนที่ 2: หลักเกณฑ์พื้นฐานภาษีหัก ณ ที่จ่าย',
+                q: 'บริษัท เอ จ่ายค่าบริการออกแบบโลโก้ให้บริษัท บี จำนวน 10,000 บาท ภาษีมูลค่าเพิ่ม (VAT 7%) 700 บาท รวมเป็นเงิน 10,700 บาท บริษัท เอ ต้องคำนวณหักภาษี ณ ที่จ่าย 3% จากฐานเงินจำนวนเท่าใด?',
+                options: [
+                    'ฐาน 10,700 บาท (หักภาษี 321 บาท)',
+                    'ฐาน 10,000 บาท ก่อนรวม VAT (หักภาษี 300 บาท)',
+                    'ฐาน 9,300 บาท (หักภาษี 279 บาท)',
+                    'ไม่ต้องหักภาษี ณ ที่จ่าย เพราะยอดไม่เกิน 20,000 บาท'
+                ],
+                answer: 1,
+                explanation: 'ตามหลักเกณฑ์การหักภาษี ณ ที่จ่าย ต้องคำนวณจากยอดเงินได้พึงประเมิน "ก่อนรวมภาษีมูลค่าเพิ่ม (VAT)" เสมอ และเมื่อจ่ายตามสัญญารายหนึ่งๆ ตั้งแต่ 1,000 บาทขึ้นไป ต้องหัก 3% = 300 บาท'
+            },
+            {
+                cat: 'ส่วนที่ 2: อัตราหัก ณ ที่จ่ายตามคำสั่ง ท.ป.4/2528',
+                q: 'ข้อใดจับคู่ประเภทค่าใช้จ่ายและอัตราภาษีเงินได้หัก ณ ที่จ่าย (กรณีเอกชนจ่ายให้ผู้รับในไทย) ได้ถูกต้องทั้งหมด?',
+                options: [
+                    'ค่าเช่าอาคาร 5% / ค่าโฆษณา 2% / ค่าขนส่ง 1%',
+                    'ค่าโฆษณา 3% / ค่าขนส่ง 2% / ค่าบริการ 1%',
+                    'รางวัลชิงโชค 3% / ค่าวิชาชีพอิสระ 5% / พืชผลเกษตร 1%',
+                    'ค่าเบี้ยประกันวินาศภัย 3% / ค่าจ้างทำของ 2%'
+                ],
+                answer: 0,
+                explanation: 'ตามคำสั่งกรมสรรพากร ที่ ท.ป.4/2528: ค่าเช่าทรัพย์สินหัก 5%, ค่าโฆษณาหัก 2%, ค่าขนส่งและค่าเบี้ยประกันวินาศภัยหัก 1%, ค่าบริการ/จ้างทำของ/วิชาชีพอิสระหัก 3%, พืชผลเกษตร 0.75% และรางวัลชิงโชค 5%'
+            },
+            {
+                cat: 'ส่วนที่ 2: แบบแสดงรายการหัก ณ ที่จ่าย',
+                q: 'บริษัทจ่ายเงินค่าเช่าโกดังให้ "นายดำ (บุคคลธรรมดา)" และจ่ายค่าโฆษณาให้ "บริษัท มีเดีย จำกัด (นิติบุคคลในไทย)" ต้องยื่นนำส่งภาษีด้วยแบบแสดงรายการใดตามลำดับ?',
+                options: [
+                    'ภ.ง.ด.1 และ ภ.ง.ด.3',
+                    'ภ.ง.ด.2 และ ภ.ง.ด.53',
+                    'ภ.ง.ด.3 และ ภ.ง.ด.53',
+                    'ภ.ง.ด.53 และ ภ.ง.ด.54'
+                ],
+                answer: 2,
+                explanation: 'การจ่ายค่าเช่า (40(5)) ให้บุคคลธรรมดา ยื่นนำส่งด้วยแบบ ภ.ง.ด.3 ส่วนการจ่ายเงินได้ให้บริษัทหรือห้างหุ้นส่วนนิติบุคคลที่ประกอบกิจการในไทย ยื่นนำส่งด้วยแบบ ภ.ง.ด.53'
+            },
+            {
+                cat: 'ส่วนที่ 2: การจ่ายเงินไปต่างประเทศ (มาตรา 70)',
+                q: 'บริษัทในไทยจ่ายเงินปันผลและดอกเบี้ยเงินกู้ให้บริษัทต่างประเทศที่มิได้ประกอบกิจการในไทย ต้องหักภาษี ณ ที่จ่ายตามมาตรา 70 ในอัตราเท่าใด และยื่นแบบใด?',
+                options: [
+                    'หัก 3% ทั้งสองรายการ ยื่นแบบ ภ.ง.ด.53',
+                    'เงินปันผลหัก 10% และดอกเบี้ยหัก 15% ยื่นแบบ ภ.ง.ด.54',
+                    'หัก 5% ทั้งสองรายการ ยื่นแบบ ภ.พ.36',
+                    'ได้รับยกเว้นไม่ต้องหักภาษี ณ ที่จ่าย'
+                ],
+                answer: 1,
+                explanation: 'ตามมาตรา 70 การจ่ายเงินได้ตามมาตรา 40(2)–(6) ให้บริษัทต่างประเทศที่มิได้ประกอบกิจการในไทย ต้องหัก 15% (ยกเว้นเงินปันผลหัก 10%) และยื่นนำส่งด้วยแบบ ภ.ง.ด.54 (ตรวจสอบอนุสัญญาภาษีซ้อน DTA ประกอบ)'
+            },
+            {
+                cat: 'ส่วนที่ 2: ระบบ e-Withholding Tax (กฎกระทรวง ฉบับที่ 361)',
+                q: 'ข้อใดคือสิทธิประโยชน์ของการหักภาษี ณ ที่จ่ายผ่านระบบ e-Withholding Tax ของธนาคาร?',
+                options: [
+                    'ผู้จ่ายเงินไม่ต้องออกหนังสือรับรอง 50 ทวิ แบบกระดาษ และได้รับสิทธิลดอัตราหัก ณ ที่จ่ายจาก 3% เหลือ 1% ตามเงื่อนไขกฎหมาย',
+                    'ผู้จ่ายเงินได้รับยกเว้นไม่ต้องนำส่งภาษีให้กรมสรรพากร',
+                    'ขยายเวลาการยื่นแบบ ภ.ง.ด.90 ออกไปอีก 6 เดือน',
+                    'ใช้ได้เฉพาะการจ่ายเงินเดือนพนักงานเท่านั้น'
+                ],
+                answer: 0,
+                explanation: 'ตามกฎกระทรวง ฉบับที่ 361 (พ.ศ. 2563) และ พ.ร.ฎ. ที่เกี่ยวข้อง การจ่ายเงินผ่านระบบ e-Withholding Tax ธนาคารจะหัก นำส่ง และออกหลักฐานอิเล็กทรอนิกส์แทน 50 ทวิ ให้ทันที พร้อมลดอัตราหัก ณ ที่จ่ายจาก 3% เหลือ 1% สำหรับรายการที่เข้าเงื่อนไข'
+            },
+            {
+                cat: 'ส่วนที่ 2: กฎหมาย VAT e-Service (มาตรา 83/6)',
+                q: 'บริษัทในไทยที่ "จดทะเบียนภาษีมูลค่าเพิ่ม (VAT)" ซื้อบริการโฆษณาออนไลน์หรือระบบ Cloud จากแพลตฟอร์มต่างประเทศ (B2B) บริษัทในไทยมีหน้าที่ยื่นแบบใดเพื่อนำส่ง VAT 7% แทนผู้ประกอบการต่างประเทศ?',
+                options: [
+                    'ไม่ต้องยื่นแบบใดๆ เพราะแพลตฟอร์มต่างประเทศเก็บ VAT 7% ไปแล้ว',
+                    'ยื่นนำส่ง VAT 7% ด้วยแบบ ภ.พ.36 ภายในวันที่ 7 ของเดือนถัดไป (ออนไลน์ถึงวันที่ 15)',
+                    'ยื่นรวมในแบบ ภ.ง.ด.3',
+                    'ยื่นขอคืนภาษีผ่านแบบ ภ.ง.ด.94'
+                ],
+                answer: 1,
+                explanation: 'ตาม พ.ร.บ. แก้ไขเพิ่มเติมประมวลรัษฎากร (ฉบับที่ 53) พ.ศ. 2564 (มาตรา 83/6) กรณีผู้ซื้อบริการในไทยเป็นผู้ประกอบการที่จดทะเบียน VAT (B2B) แพลตฟอร์มต่างชาติจะไม่เรียกเก็บ VAT แต่บริษัทในไทยต้องยื่นนำส่ง VAT 7% ด้วยตนเองผ่านแบบ ภ.พ.36'
+            }
+        ];
+
+        // -------------------------------------------------------------------------
+        // 3. STATE & NAVIGATION
+        // -------------------------------------------------------------------------
+        let currentStudyCat = 'all';
+        let openChapters = new Set(chaptersData.map(c => c.id)); // Default all expanded
+        let whtPayer = 'corporate';
+        let whtRecipient = 'ind_th';
+        let quizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function switchTab(tabId) {
+            ['study', 'pit', 'wht', 'quiz'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = 'nav-tab flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-heading font-medium transition-all whitespace-nowrap text-slate-200 hover:text-white hover:bg-white/10';
+            });
+
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.className = 'nav-tab flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap bg-gold-500 text-navy-950 shadow-sm';
+        }
+
+        // -------------------------------------------------------------------------
+        // 4. HANDBOOK RENDERING, SEARCH, FILTER & ACCORDION
+        // -------------------------------------------------------------------------
+        function renderHandbook() {
+            const listEl = document.getElementById('handbook-list');
+            const query = document.getElementById('study-search').value.trim().toLowerCase();
+
+            const filtered = chaptersData.filter(ch => {
+                const matchCat = currentStudyCat === 'all' || ch.category === currentStudyCat;
+                const fullText = `${ch.badge} ${ch.title} ${ch.content} ${ch.lawRef}`.toLowerCase();
+                const matchQuery = !query || fullText.includes(query);
+                return matchCat && matchQuery;
+            });
+
+            document.getElementById('handbook-count').textContent = `แสดงเนื้อหา ${filtered.length} จากทั้งหมด ${chaptersData.length} บทเรียน`;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '';
+                document.getElementById('handbook-empty').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('handbook-empty').classList.add('hidden');
+
+            listEl.innerHTML = filtered.map(ch => {
+                const isOpen = openChapters.has(ch.id) || query.length > 0;
+                const badgeStyle = ch.category === 'pit'
+                    ? 'bg-navy-900 text-gold-400'
+                    : (ch.category === 'wht' ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gold-500 text-navy-950');
+
+                return `
+                    <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all hover:border-navy-800/30">
+                        <!-- Accordion Header -->
+                        <button type="button" onclick="toggleChapter('${ch.id}')" class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left bg-white hover:bg-slate-50/80 transition-colors">
+                            <div class="space-y-1">
+                                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-heading font-bold ${badgeStyle}">${ch.badge}</span>
+                                <h3 class="text-base sm:text-lg font-bold text-navy-900 leading-snug">${ch.title}</h3>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-slate-100 text-navy-900 flex items-center justify-center shrink-0">
+                                <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-5 h-5"></i>
+                            </div>
+                        </button>
+
+                        <!-- Accordion Body -->
+                        <div class="${isOpen ? 'block' : 'hidden'} px-5 pb-5 pt-2 border-t border-slate-100 space-y-4">
+                            <div class="text-sm sm:text-[15px] leading-relaxed text-slate-700">
+                                ${ch.content}
+                            </div>
+
+                            <!-- Legal Citation Box at Bottom of Every Chapter -->
+                            <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 border-l-4 border-navy-900 text-xs sm:text-sm text-slate-700">
+                                <div class="font-heading font-bold text-navy-900 mb-1 flex items-center gap-1.5">
+                                    <i data-lucide="scale" class="w-4 h-4 text-gold-600"></i>
+                                    <span>อ้างอิงตัวบทกฎหมายและมาตราที่เกี่ยวข้อง:</span>
+                                </div>
+                                <p class="leading-relaxed">${ch.lawRef}</p>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function setStudyCategory(cat) {
+            currentStudyCat = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-heading font-semibold bg-navy-900 text-gold-400 border border-navy-900 transition-all';
+                } else {
+                    btn.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-heading font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+                }
+            });
+            renderHandbook();
+        }
+
+        function toggleChapter(id) {
+            if (openChapters.has(id)) openChapters.delete(id);
+            else openChapters.add(id);
+            updateExpandAllButtonState();
+            renderHandbook();
+        }
+
+        function toggleAllChapters() {
+            if (openChapters.size > 0) {
+                openChapters.clear();
+            } else {
+                chaptersData.forEach(c => openChapters.add(c.id));
+            }
+            updateExpandAllButtonState();
+            renderHandbook();
+        }
+
+        function updateExpandAllButtonState() {
+            const isAnyOpen = openChapters.size > 0;
+            document.getElementById('label-expand-all').textContent = isAnyOpen ? 'ย่อเนื้อหาทุกบท' : 'ขยายเนื้อหาทุกบท';
+            document.getElementById('icon-expand-all').setAttribute('data-lucide', isAnyOpen ? 'chevrons-up' : 'chevrons-down');
+        }
+
+        function resetStudyFilters() {
+            document.getElementById('study-search').value = '';
+            setStudyCategory('all');
+        }
+
+        // -------------------------------------------------------------------------
+        // 5. PERSONAL INCOME TAX (PIT) CALCULATOR
+        // -------------------------------------------------------------------------
+        function fmtMoney(n) {
+            return n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function fmtInt(n) {
+            return Math.round(n).toLocaleString('th-TH');
+        }
+
+        const taxBrackets = [
+            { min: 0, max: 150000, label: '0 – 150,000', rate: 0.00, rateText: 'ยกเว้น (0%)', maxTax: 0 },
+            { min: 150000, max: 300000, label: '150,001 – 300,000', rate: 0.05, rateText: '5%', maxTax: 7500 },
+            { min: 300000, max: 500000, label: '300,001 – 500,000', rate: 0.10, rateText: '10%', maxTax: 20000 },
+            { min: 500000, max: 750000, label: '500,001 – 750,000', rate: 0.15, rateText: '15%', maxTax: 37500 },
+            { min: 750000, max: 1000000, label: '750,001 – 1,000,000', rate: 0.20, rateText: '20%', maxTax: 50000 },
+            { min: 1000000, max: 2000000, label: '1,000,001 – 2,000,000', rate: 0.25, rateText: '25%', maxTax: 250000 },
+            { min: 2000000, max: 5000000, label: '2,000,001 – 5,000,000', rate: 0.30, rateText: '30%', maxTax: 900000 },
+            { min: 5000000, max: Infinity, label: '5,000,001 ขึ้นไป', rate: 0.35, rateText: '35%', maxTax: null }
+        ];
+
+        function calculatePIT() {
+            const i1 = Math.max(0, parseFloat(document.getElementById('inc-40-1').value) || 0);
+            const i2 = Math.max(0, parseFloat(document.getElementById('inc-40-2').value) || 0);
+            const i3 = Math.max(0, parseFloat(document.getElementById('inc-40-3').value) || 0);
+            const i5 = Math.max(0, parseFloat(document.getElementById('inc-40-5').value) || 0);
+            const i6 = Math.max(0, parseFloat(document.getElementById('inc-40-6').value) || 0);
+            const i7 = Math.max(0, parseFloat(document.getElementById('inc-40-7').value) || 0);
+            const i8 = Math.max(0, parseFloat(document.getElementById('inc-40-8').value) || 0);
+
+            const r5 = parseFloat(document.getElementById('rate-40-5').value);
+            const r6 = parseFloat(document.getElementById('rate-40-6').value);
+            const r8 = parseFloat(document.getElementById('rate-40-8').value);
+
+            const totalIncome = i1 + i2 + i3 + i5 + i6 + i7 + i8;
+
+            // Standard expenses
+            const exp12 = Math.min((i1 + i2) * 0.50, 100000);
+            const exp3 = Math.min(i3 * 0.50, 100000);
+            const exp5 = i5 * r5;
+            const exp6 = i6 * r6;
+            const exp7 = i7 * 0.60;
+            const exp8 = i8 * r8;
+            const totalExpense = exp12 + exp3 + exp5 + exp6 + exp7 + exp8;
+
+            // Deductions before donation
+            const personal = 60000;
+            const spouse = document.getElementById('ded-spouse').checked ? 60000 : 0;
+            const c1 = Math.max(0, parseInt(document.getElementById('ded-child1').value) || 0) * 30000;
+            const c2 = Math.max(0, parseInt(document.getElementById('ded-child2').value) || 0) * 60000;
+            const parents = parseInt(document.getElementById('ded-parents').value) * 30000;
+            const sso = Math.min(9000, Math.max(0, parseFloat(document.getElementById('ded-sso').value) || 0));
+            const ins = Math.min(100000, Math.max(0, parseFloat(document.getElementById('ded-ins').value) || 0));
+            const fund = Math.max(0, parseFloat(document.getElementById('ded-fund').value) || 0);
+
+            const baseDeduction = personal + spouse + c1 + c2 + parents + sso + ins + fund;
+            const incomeAfterBaseDed = Math.max(0, totalIncome - totalExpense - baseDeduction);
+
+            // Donation capped at 10% of remaining income
+            const rawDonate = Math.max(0, parseFloat(document.getElementById('ded-donate').value) || 0);
+            const maxDonate = incomeAfterBaseDed * 0.10;
+            const actualDonate = Math.min(rawDonate, maxDonate);
+
+            const totalDeduction = baseDeduction + actualDonate;
+            const netIncome = Math.max(0, totalIncome - totalExpense - totalDeduction);
+
+            // Method 1: Progressive Tax
+            let taxM1 = 0;
+            let bracketRowsHtml = '';
+            for (const b of taxBrackets) {
+                let bracketTax = 0;
+                const isActive = netIncome > b.min;
+                if (isActive) {
+                    const taxable = Math.min(netIncome, b.max) - b.min;
+                    bracketTax = taxable * b.rate;
+                    taxM1 += bracketTax;
+                }
+                bracketRowsHtml += `
+                    <tr class="${isActive ? 'bg-amber-50/80 font-semibold text-navy-900' : 'text-slate-500'}">
+                        <td class="p-1.5">${b.label}</td>
+                        <td class="p-1.5 text-center">${b.rateText}</td>
+                        <td class="p-1.5 text-right">${isActive ? fmtInt(bracketTax) + ' บ.' : (b.maxTax !== null ? fmtInt(b.maxTax) : '-')}</td>
+                    </tr>
+                `;
+            }
+            document.getElementById('pit-bracket-body').innerHTML = bracketRowsHtml;
+
+            // Method 2: Section 48(2) -> 40(2)-(8) >= 120,000 * 0.5%, exempt if <= 5,000
+            const inc2to8 = i2 + i3 + i5 + i6 + i7 + i8;
+            let taxM2Effective = 0;
+            let m2Note = '40(2)-(8) ไม่ถึง 120,000 บ.';
+            if (inc2to8 >= 120000) {
+                const rawM2 = inc2to8 * 0.005;
+                if (rawM2 <= 5000) {
+                    taxM2Effective = 0;
+                    m2Note = `คำนวณได้ ${fmtInt(rawM2)} บ. (≤ 5,000 บ. ยกเว้น)`;
+                } else {
+                    taxM2Effective = rawM2;
+                    m2Note = `0.5% ของ ${fmtInt(inc2to8)} บ.`;
+                }
+            }
+
+            const finalTax = Math.max(taxM1, taxM2Effective);
+            const isM2Winner = taxM2Effective > taxM1;
+
+            // Update UI
+            document.getElementById('res-total-inc').textContent = `${fmtInt(totalIncome)} บาท`;
+            document.getElementById('res-total-exp').textContent = `- ${fmtInt(totalExpense)} บาท`;
+            document.getElementById('res-total-ded').textContent = `- ${fmtInt(totalDeduction)} บาท`;
+            document.getElementById('res-net-inc').textContent = `${fmtInt(netIncome)} บาท`;
+
+            document.getElementById('res-tax-m1').textContent = `${fmtInt(taxM1)} บาท`;
+            document.getElementById('res-tax-m2').textContent = taxM2Effective > 0 ? `${fmtInt(taxM2Effective)} บาท` : 'ยกเว้น (0 บาท)';
+            document.getElementById('res-m2-note').textContent = m2Note;
+
+            document.getElementById('pit-final-tax').textContent = `${fmtMoney(finalTax)} บาท`;
+            document.getElementById('pit-method-winner').textContent = isM2Winner
+                ? 'เสียภาษีตามวิธีที่ 2 (มาตรา 48(2) คำนวณได้สูงกว่าวิธีที่ 1)'
+                : 'เสียภาษีตามวิธีที่ 1 (เงินได้สุทธิตามอัตราก้าวหน้า มาตรา 48(1))';
+
+            // Form Badge
+            const hasOtherInc = inc2to8 > 0;
+            document.getElementById('pit-form-badge').textContent = hasOtherInc ? 'ยื่นแบบ ภ.ง.ด.90' : 'ยื่นแบบ ภ.ง.ด.91';
+
+            // Alerts
+            const alerts = [];
+            if (finalTax >= 3000) {
+                alerts.push(`<div class="p-2.5 rounded-xl bg-gold-500/20 border border-gold-400/50 text-amber-200"><strong>เข้าเกณฑ์ผ่อนชำระ 3 งวด (มาตรา 64):</strong> ผ่อนได้งวดละ <strong>${fmtMoney(finalTax / 3)} บาท</strong> โดยไม่เสียเงินเพิ่ม</div>`);
+            }
+            if ((i5 + i6 + i7 + i8) > 0) {
+                alerts.push(`<div class="p-2.5 rounded-xl bg-blue-500/20 border border-blue-400/40 text-blue-200"><strong>แจ้งเตือนภาษีครึ่งปี (มาตรา 56 ทวิ):</strong> คุณมีเงินได้ 40(5)–(8) ต้องยื่นแบบ <strong>ภ.ง.ด.94</strong> ภายในเดือนกันยายนด้วย</div>`);
+            }
+            document.getElementById('pit-alerts').innerHTML = alerts.join('');
+        }
+
+        function resetPIT() {
+            ['inc-40-1', 'inc-40-2', 'inc-40-3', 'inc-40-5', 'inc-40-6', 'inc-40-7', 'inc-40-8', 'ded-ins', 'ded-fund', 'ded-donate'].forEach(id => {
+                document.getElementById(id).value = 0;
+            });
+            document.getElementById('ded-spouse').checked = false;
+            document.getElementById('ded-child1').value = 0;
+            document.getElementById('ded-child2').value = 0;
+            document.getElementById('ded-parents').value = '0';
+            document.getElementById('ded-sso').value = 0;
+            calculatePIT();
+        }
+
+        // -------------------------------------------------------------------------
+        // 6. WITHHOLDING TAX (WHT) WIZARD
+        // -------------------------------------------------------------------------
+        function setWhtPayer(p) {
+            whtPayer = p;
+            document.querySelectorAll('.wht-payer-btn').forEach(btn => {
+                btn.className = 'wht-payer-btn p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left';
+            });
+            document.getElementById(`payer-${p}`).className = 'wht-payer-btn p-3 rounded-xl border-2 border-navy-900 bg-navy-900/5 text-left';
+            calculateWHT();
+        }
+
+        function setWhtRecipient(r) {
+            whtRecipient = r;
+            document.querySelectorAll('.wht-rec-btn').forEach(btn => {
+                btn.className = 'wht-rec-btn p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left';
+            });
+            document.getElementById(`rec-${r}`).className = 'wht-rec-btn p-2.5 rounded-xl border-2 border-gold-500 bg-amber-50/70 text-left';
+            calculateWHT();
+        }
+
+        function calculateWHT() {
+            const type = document.getElementById('wht-type').value;
+            const rawAmount = Math.max(0, parseFloat(document.getElementById('wht-amount').value) || 0);
+            const vatMode = document.getElementById('wht-vat-mode').value;
+            const isEwht = document.getElementById('wht-ewht').checked;
+
+            // Base before VAT
+            let baseAmount = rawAmount;
+            let vatAmount = 0;
+            if (vatMode === 'ex_vat') {
+                baseAmount = rawAmount;
+                vatAmount = rawAmount * 0.07;
+            } else if (vatMode === 'inc_vat') {
+                baseAmount = rawAmount / 1.07;
+                vatAmount = rawAmount - baseAmount;
+            }
+
+            let rate = 0;
+            let formName = 'ไม่ต้องยื่นแบบ';
+            let lawNote = '';
+            let extraAlert = '';
+
+            if (type === 'eservice') {
+                rate = 0;
+                formName = 'ภ.พ.36 (และเช็ก ภ.ง.ด.54)';
+                lawNote = '<strong>มาตรา 83/6 (พ.ร.บ. ฉบับที่ 53 พ.ศ. 2564):</strong> กรณีผู้ซื้อบริการในไทยจดทะเบียน VAT ต้องยื่นนำส่ง <strong>VAT 7% แทนผู้ประกอบการต่างประเทศด้วยแบบ ภ.พ.36</strong> ภายในวันที่ 7 ของเดือนถัดไป (ออนไลน์วันที่ 15)';
+                extraAlert = 'หากบริการออนไลน์นั้นเข้าลักษณะเป็น <em>ค่าลิขสิทธิ์ซอฟต์แวร์ตามมาตรา 40(3)</em> ต้องหักภาษี ณ ที่จ่าย 15% ด้วยแบบ <strong>ภ.ง.ด.54</strong> ตามมาตรา 70 เพิ่มเติม (เว้นแต่ยกเว้นตามอนุสัญญาภาษีซ้อน DTA)';
+            } else if (whtRecipient === 'corp_fr') {
+                // Foreign Corporation (Section 70)
+                if (type === 'dividend') {
+                    rate = 0.10;
+                    formName = 'ภ.ง.ด.54';
+                    lawNote = '<strong>มาตรา 70:</strong> จ่ายเงินปันผล 40(4)(ข) ให้บริษัทต่างประเทศที่มิได้ประกอบกิจการในไทย หักภาษี ณ ที่จ่าย <strong>10%</strong> ยื่นแบบ ภ.ง.ด.54';
+                } else if (['royalty', 'interest', 'rent', 'profession', 'commission'].includes(type)) {
+                    rate = 0.15;
+                    formName = 'ภ.ง.ด.54';
+                    lawNote = '<strong>มาตรา 70:</strong> จ่ายเงินได้ 40(2)–(6) ให้บริษัทต่างประเทศที่มิได้ประกอบกิจการในไทย หักภาษี ณ ที่จ่าย <strong>15%</strong> ยื่นแบบ ภ.ง.ด.54 (ตรวจสอบอนุสัญญาภาษีซ้อน DTA ประกอบ)';
+                } else {
+                    rate = 0;
+                    formName = 'ไม่ต้องหัก (เช็ก ภ.พ.36)';
+                    lawNote = '<strong>มาตรา 70:</strong> เงินได้ 40(7) และ 40(8) ที่ทำในต่างประเทศและบริษัทต่างประเทศไม่มีสาขาในไทย ไม่อยู่ในบังคับหักภาษีตามมาตรา 70 (แต่หากเป็นบริการดิจิทัล ต้องยื่น VAT 7% ด้วยแบบ ภ.พ.36 ตามมาตรา 83/6)';
+                }
+            } else if (whtRecipient === 'ind_fr') {
+                // Non-resident Individual (Section 50)
+                formName = type === 'commission' ? 'ภ.ง.ด.1' : (['royalty', 'dividend', 'interest'].includes(type) ? 'ภ.ง.ด.2' : 'ภ.ง.ด.3');
+                if (type === 'dividend') {
+                    rate = 0.10;
+                    lawNote = '<strong>มาตรา 50(2)(จ):</strong> จ่ายเงินปันผลให้บุคคลธรรมดาที่มิได้อยู่ในไทย หักภาษี ณ ที่จ่าย <strong>10%</strong> ยื่นแบบ ภ.ง.ด.2';
+                } else if (['royalty', 'interest', 'rent', 'profession'].includes(type)) {
+                    rate = 0.15;
+                    lawNote = '<strong>มาตรา 50(2)(ข) และ 50(3):</strong> จ่ายค่าลิขสิทธิ์ ดอกเบี้ย ค่าเช่า หรือค่าวิชาชีพอิสระ ให้บุคคลธรรมดาที่มิได้อยู่ในไทย หักภาษี ณ ที่จ่าย <strong>15%</strong>';
+                } else if (type === 'prize') {
+                    rate = 0.05;
+                    lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 9:</strong> จ่ายรางวัลในการประกวด แข่งขัน ชิงโชค หักภาษี ณ ที่จ่าย <strong>5%</strong> ยื่นแบบ ภ.ง.ด.3';
+                } else {
+                    rate = 0.03;
+                    lawNote = '<strong>คำสั่ง ท.ป.4/2528:</strong> กรณีนิติบุคคลจ่ายค่าบริการ/รับจ้างทำของในไทย หัก <strong>3%</strong> ยื่นแบบ ภ.ง.ด.3';
+                }
+            } else if (whtPayer === 'gov') {
+                // Government Payer (Section 50(4) / Section 69 bis)
+                if (whtRecipient === 'ind_th') {
+                    formName = 'ภ.ง.ด.3';
+                    if (baseAmount >= 10000) {
+                        rate = 0.01;
+                        lawNote = '<strong>มาตรา 50(4) (มาตรา 53 เดิม):</strong> รัฐบาลหรือองค์การของรัฐบาลจ่ายเงินได้ 40(5)–(8) ให้บุคคลธรรมดาตั้งแต่ <strong>10,000 บาทขึ้นไป</strong> หักภาษี ณ ที่จ่าย <strong>1%</strong> ยื่นแบบ ภ.ง.ด.3';
+                    } else {
+                        rate = 0;
+                        formName = 'ไม่ต้องหัก (< 10,000 บ.)';
+                        lawNote = '<strong>มาตรา 50(4):</strong> รัฐบาลจ่ายให้บุคคลธรรมดาไม่ถึง 10,000 บาท ได้รับยกเว้นไม่ต้องหักภาษี ณ ที่จ่าย';
+                    }
+                } else {
+                    rate = 0.01;
+                    formName = 'ภ.ง.ด.53';
+                    lawNote = '<strong>มาตรา 69 ทวิ:</strong> รัฐบาลหรือองค์การของรัฐบาลจ่ายเงินได้พึงประเมินให้นิติบุคคลที่ประกอบกิจการในไทย หักภาษี ณ ที่จ่าย <strong>1%</strong> ทุกจำนวนเงินที่จ่าย (ไม่จำกัดขั้นต่ำ) ยื่นแบบ ภ.ง.ด.53';
+                }
+            } else if (whtPayer === 'individual') {
+                // Individual Payer
+                if (type === 'prize') {
+                    rate = 0.05;
+                    formName = whtRecipient === 'ind_th' ? 'ภ.ง.ด.3' : 'ภ.ง.ด.53';
+                    lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 9:</strong> ผู้จ่ายเงินที่เป็นบุคคลธรรมดา เมื่อจ่ายรางวัลในการประกวด แข่งขัน ชิงโชค มีหน้าที่ต้องหักภาษี ณ ที่จ่าย <strong>5%</strong>';
+                } else {
+                    rate = 0;
+                    formName = 'ไม่ต้องหักภาษี';
+                    lawNote = '<strong>คำสั่ง ท.ป.4/2528:</strong> ผู้จ่ายเงินที่เป็น <em>บุคคลธรรมดา</em> ไม่มีหน้าที่ต้องหักภาษี ณ ที่จ่ายสำหรับค่าบริการ ค่าเช่า ค่าโฆษณา หรือค่าขนส่ง (ยกเว้นจ่ายเงินเดือน 40(1), รางวัลชิงโชค 5% และซื้ออสังหาริมทรัพย์)';
+                }
+            } else {
+                // Corporate Payer -> Domestic Recipient (ind_th or corp_th)
+                const isInd = whtRecipient === 'ind_th';
+                formName = isInd ? 'ภ.ง.ด.3' : 'ภ.ง.ด.53';
+
+                switch (type) {
+                    case 'service':
+                        rate = 0.03;
+                        lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 8 และ ข้อ 12/1:</strong> นิติบุคคลจ่ายค่ารับจ้างทำของหรือค่าบริการ หัก <strong>3%</strong> (เมื่อจ่ายตามสัญญารายหนึ่งๆ ตั้งแต่ 1,000 บาทขึ้นไป)';
+                        break;
+                    case 'rent':
+                        rate = 0.05;
+                        lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 6:</strong> นิติบุคคลจ่ายค่าเช่าทรัพย์สิน (อาคาร รถยนต์ เครื่องจักร) หัก <strong>5%</strong>';
+                        break;
+                    case 'ads':
+                        rate = 0.02;
+                        lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 10:</strong> นิติบุคคลจ่ายค่าโฆษณา หัก <strong>2%</strong>';
+                        break;
+                    case 'transport':
+                        rate = 0.01;
+                        lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 12/4:</strong> นิติบุคคลจ่ายค่าขนส่งสินค้า (ไม่รวมค่าโดยสารขนส่งสาธารณะ) หัก <strong>1%</strong>';
+                        break;
+                    case 'profession':
+                        rate = 0.03;
+                        lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 7:</strong> นิติบุคคลจ่ายค่าวิชาชีพอิสระ 6 สาขา (40(6)) หัก <strong>3%</strong>';
+                        break;
+                    case 'commission':
+                        if (isInd) {
+                            rate = 0.05;
+                            formName = 'ภ.ง.ด.1';
+                            lawNote = '<strong>มาตรา 50(1):</strong> จ่ายค่านายหน้า/รับทำงานให้ 40(2) แก่บุคคลธรรมดา คำนวณหักตาม <em>อัตราก้าวหน้า (0%–35%)</em> เสมือนจ่ายทั้งปี และยื่นแบบ <strong>ภ.ง.ด.1</strong> (แสดงอัตราประมาณการ 5%)';
+                        } else {
+                            rate = 0.03;
+                            lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 3/1:</strong> นิติบุคคลจ่ายเงินได้ 40(2) (ค่านายหน้า ค่าบริการจัดการ) ให้นิติบุคคลในไทย หัก <strong>3%</strong> ยื่นแบบ ภ.ง.ด.53';
+                        }
+                        break;
+                    case 'prize':
+                        rate = 0.05;
+                        lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 9:</strong> จ่ายรางวัลในการประกวด แข่งขัน ชิงโชค หัก <strong>5%</strong>';
+                        break;
+                    case 'dividend':
+                        rate = 0.10;
+                        if (isInd) formName = 'ภ.ง.ด.2';
+                        lawNote = '<strong>มาตรา 50(2)(จ) และ ท.ป.4/2528 ข้อ 5:</strong> จ่ายเงินปันผล 40(4)(ข) หัก <strong>10%</strong>';
+                        break;
+                    case 'interest':
+                        if (isInd) {
+                            rate = 0.15;
+                            formName = 'ภ.ง.ด.2';
+                            lawNote = '<strong>มาตรา 50(2)(ข):</strong> จ่ายดอกเบี้ย 40(4)(ก) ให้บุคคลธรรมดา หัก <strong>15%</strong> ยื่นแบบ ภ.ง.ด.2';
+                        } else {
+                            rate = 0.01;
+                            lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 4:</strong> จ่ายดอกเบี้ยให้นิติบุคคลในไทย หัก <strong>1%</strong> ยื่นแบบ ภ.ง.ด.53';
+                        }
+                        break;
+                    case 'royalty':
+                        if (isInd) {
+                            rate = 0.05;
+                            formName = 'ภ.ง.ด.2';
+                            lawNote = '<strong>มาตรา 50(2)(ก):</strong> จ่ายค่าลิขสิทธิ์ 40(3) ให้บุคคลธรรมดาในไทย คำนวณหักตาม <em>อัตราก้าวหน้า (0%–35%)</em> และยื่นแบบ <strong>ภ.ง.ด.2</strong> (แสดงอัตราประมาณการ 5%)';
+                        } else {
+                            rate = 0.03;
+                            lawNote = '<strong>คำสั่ง ท.ป.4/2528 ข้อ 3/2:</strong> นิติบุคคลจ่ายค่าลิขสิทธิ์/กู๊ดวิลล์ให้นิติบุคคลในไทย หัก <strong>3%</strong> ยื่นแบบ ภ.ง.ด.53';
+                        }
+                        break;
+                }
+
+                // Minimum 1,000 THB check for T.P.4/2528 items
+                if (['service', 'rent', 'ads', 'transport', 'profession'].includes(type) && baseAmount < 1000 && baseAmount > 0) {
+                    extraAlert = '<strong>ข้อสังเกตเกณฑ์ขั้นต่ำ 1,000 บาท (ท.ป.4/2528):</strong> หากยอดจ่ายตามสัญญาทั้งฉบับไม่ถึง 1,000 บาท ได้รับยกเว้นไม่ต้องหัก (แต่ถ้าเป็นสัญญาระยะยาวที่ยอดรวมถึง 1,000 บาท ต้องหักทุกครั้ง)';
+                }
+
+                // e-Withholding Tax reduction
+                if (isEwht && ['service', 'profession'].includes(type)) {
+                    rate = 0.01;
+                    extraAlert = '<strong>ใช้สิทธิ e-Withholding Tax (กฎกระทรวง ฉบับที่ 361):</strong> ลดอัตราภาษีหัก ณ ที่จ่ายจาก 3% เหลือ <strong>1%</strong> และธนาคารออกหลักฐานอิเล็กทรอนิกส์แทนใบ 50 ทวิ';
+                }
+            }
+
+            const whtTax = baseAmount * rate;
+            const netPay = (baseAmount + vatAmount) - whtTax;
+
+            document.getElementById('wht-form-badge').textContent = formName.startsWith('ไม่') ? formName : `ยื่นแบบ ${formName}`;
+            document.getElementById('wht-rate-display').textContent = `${(rate * 100).toFixed(0)}%`;
+            document.getElementById('wht-tax-display').textContent = `${fmtMoney(whtTax)} บ.`;
+            document.getElementById('wht-base-display').textContent = `${fmtMoney(baseAmount)} บาท`;
+            document.getElementById('wht-vat-display').textContent = `+ ${fmtMoney(vatAmount)} บาท`;
+            document.getElementById('wht-deduct-display').textContent = `- ${fmtMoney(whtTax)} บาท`;
+            document.getElementById('wht-net-pay').textContent = `${fmtMoney(netPay)} บาท`;
+
+            document.getElementById('wht-legal-box').innerHTML = `
+                <div>${lawNote}</div>
+                ${extraAlert ? `<div class="pt-2 border-t border-slate-700 text-gold-400">${extraAlert}</div>` : ''}
+            `;
+        }
+
+        // -------------------------------------------------------------------------
+        // 7. QUIZ ENGINE (12 QUESTIONS)
+        // -------------------------------------------------------------------------
+        function renderQuiz() {
+            const q = quizQuestions[quizIdx];
+            quizAnswered = false;
+
+            document.getElementById('quiz-progress-badge').textContent = `ข้อที่ ${quizIdx + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-score-badge').textContent = `คะแนน: ${quizScore}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('quiz-category-tag').textContent = q.cat;
+            document.getElementById('quiz-question-text').textContent = `${quizIdx + 1}. ${q.q}`;
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            document.getElementById('quiz-options-list').innerHTML = q.options.map((opt, idx) => `
+                <button onclick="selectAnswer(${idx})" id="opt-btn-${idx}" class="w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-200 hover:border-navy-900 hover:bg-slate-50 transition-all flex items-start gap-3 text-sm sm:text-base">
+                    <span class="w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 text-navy-900">${['ก', 'ข', 'ค', 'ง'][idx]}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[quizIdx];
+            const isCorrect = selectedIdx === q.answer;
+            if (isCorrect) quizScore++;
+
+            document.getElementById('quiz-score-badge').textContent = `คะแนน: ${quizScore}`;
+
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-semibold flex items-start gap-3 text-sm sm:text-base';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950 flex items-start gap-3 text-sm sm:text-base';
+                } else {
+                    btn.className = 'w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-200 opacity-60 flex items-start gap-3 text-sm sm:text-base';
+                }
+            });
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden');
+            feedback.className = `p-4 rounded-xl border text-sm space-y-1.5 ${
+                isCorrect ? 'bg-emerald-50/90 border-emerald-300 text-emerald-950' : 'bg-rose-50/90 border-rose-300 text-rose-950'
+            }`;
+            feedback.innerHTML = `
+                <div class="font-bold flex items-center gap-1.5">
+                    <i data-lucide="${isCorrect ? 'check-circle-2' : 'x-circle'}" class="w-4 h-4 ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}"></i>
+                    <span>${isCorrect ? 'ถูกต้อง! ยอดเยี่ยมครับ' : 'ยังไม่ถูกต้อง ดูคำอธิบายอ้างอิงมาตราด้านล่าง'}</span>
+                </div>
+                <p class="leading-relaxed text-slate-700">${q.explanation}</p>
+            `;
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.querySelector('span').textContent = quizIdx < quizQuestions.length - 1 ? 'ข้อถัดไป' : 'ดูสรุปผลคะแนน';
+
+            lucide.createIcons();
+        }
+
+        function nextQuestion() {
+            if (quizIdx < quizQuestions.length - 1) {
+                quizIdx++;
+                renderQuiz();
+            } else {
+                document.getElementById('quiz-active-area').classList.add('hidden');
+                document.getElementById('quiz-result-area').classList.remove('hidden');
+                document.getElementById('quiz-final-score-text').textContent = `คุณทำได้ ${quizScore} / ${quizQuestions.length} คะแนน`;
+
+                let comment = '';
+                if (quizScore >= 10) comment = 'ยอดเยี่ยมระดับผู้เชี่ยวชาญ! คุณแม่นยำทั้งหลักภาษีเงินได้บุคคลธรรมดาและภาษีหัก ณ ที่จ่าย';
+                else if (quizScore >= 7) comment = 'ทำได้ดีมาก! ทบทวนจุดที่พลาดในคลังความรู้อีกเล็กน้อยก็จะเข้าใจครบ 100% ครับ';
+                else comment = 'เริ่มต้นได้ดีครับ ลองเปิดอ่านสรุปและกรอบตัวบทกฎหมายในคลังความรู้แล้วกลับมาทดสอบใหม่อีกครั้งนะครับ';
+                document.getElementById('quiz-final-comment').textContent = comment;
+            }
+        }
+
+        function restartQuiz() {
+            quizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result-area').classList.add('hidden');
+            document.getElementById('quiz-active-area').classList.remove('hidden');
+            renderQuiz();
+        }
+
+        // -------------------------------------------------------------------------
+        // INITIALIZATION
+        // -------------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHandbook();
+            calculatePIT();
+            calculateWHT();
+            renderQuiz();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
